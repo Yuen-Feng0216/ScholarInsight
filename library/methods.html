@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>方法贡献与边界 · ScholarInsight</title>
+<style>
+body{margin:0;color:#18344e;background:linear-gradient(118deg,#e5f3ff,#f8fcff 40%,#e6faf6) fixed;font:1rem/1.88 "Segoe UI","Microsoft YaHei",sans-serif}
+main,nav{max-width:62rem;width:89%;margin:auto}main{padding-bottom:5rem}header{background:linear-gradient(100deg,#071b42,#0c3966,#065864)}
+nav{display:flex;align-items:center;justify-content:space-between;height:4.2rem}nav a{color:#e7fffe;text-decoration:none}nav a:first-child{font-size:1.24rem;font-weight:bold;letter-spacing:-.03em}
+a{color:#075cb6;text-underline-offset:.24em}h1,h2{font-family:STKaiti,KaiTi,serif;color:#074876;line-height:1.3}h1{font-size:clamp(2rem,5vw,3rem)}
+h2{margin-top:2.2rem;font-size:1.56rem;border-top:1px solid #21709033;padding-top:1.4rem}
+.overflow{overflow:auto}table{border-collapse:collapse;min-width:42rem}th,td{padding:.78rem;text-align:left;border-bottom:1px solid #194d7940;vertical-align:top}th{background:#def2f9;white-space:nowrap}tr td:last-child{min-width:9rem}li{margin:.6rem 0}li::marker{color:#057b8b}
+</style></head><body><header><nav><a href="../index.html">ScholarInsight</a><a href="../index.html#files">返回成果库</a></nav></header>
+<main><h1>方法贡献与边界</h1>
+<p><strong>研究问题</strong>　给定相同的逐关系读取成本，两个检索方案找回的段落数量，能否充分反映它们为每条引用关系保留了多少完整语境？</p>
+<p><strong>可用于摘要的表述</strong>　本研究按施引论文与目标作品归组，在逐关系匹配实际读取窗口数和工具槽数的条件下，同时考察位置命中、多位置关系完整覆盖和逐篇删除后的排序变化。通过回查改变排序的具体段落，识别总命中数掩盖的证据分布差异。</p>
+<h2>一　贡献放在哪里</h2>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>已有研究或已有资产</th>
+<th>本项目增加的操作</th>
+<th>可复查的产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://aclanthology.org/2022.naacl-main.137/">MultiCite</a> 已讨论复杂引用的多句、多意图情形。<a href="https://aclanthology.org/2020.sdp-1.29/">UniHD</a> 从引文语境检索被引论文片段。</td>
+<td>从目标作品追踪施引论文，核对具体版本与引用目标。在同一关系内汇合跨页、跨功能的登记位置，给每个位置保留独立来源。</td>
+<td>位置和版本审计（本地研究包）</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/W18-5501/">FEVER</a> 已采用完整证据集的评价思想。</td>
+<td>用同一施引论文对同一目标作品的全部登记位置作为一组，分开报告位置数和找齐组数。组内可含对方法采用与性能比较的不同陈述。</td>
+<td><a href="coverage.csv">覆盖全表</a></td>
+</tr>
+<tr>
+<td>V3 保存每个位置的首次命中、路径与窗口来源。</td>
+<td>逐关系匹配成本，枚举两项指标打平或排序相反的路径对。按差异位置分解增减，再按整篇删除，观察哪个结论消失。</td>
+<td><a href="equal_cost.csv">等成本配对</a> · 逐篇删除（本地研究包）</td>
+</tr>
+<tr>
+<td>单路径命中不足，可能出在候选或排序。</td>
+<td>把三路并集上限、首次命中序号和主案例共同定位并列。预算内未出现、整条路径未出现、所有工具均无法命中分别记录。</td>
+<td>主案例（本地研究包） · 窗口来源（本地研究包）</td>
+</tr>
+</tbody>
+</table></div>
+<p>方法贡献集中在分组规则、配对约束与失败归因的组合。已有证据集评测、文本交叠、顺序置换和逐篇删除都有先例。本文未训练新模型，也未证明某条路径普遍更好。</p>
+<h2>二　比较如何成立</h2>
+<ol>
+<li><strong>分母先固定。</strong> 用有向二元组 e＝（施引论文，目标作品）表示引用关系。原件版本、物理页、摘要指纹和去重后的位置集合 Sₑ 随关系保留。主样本有 22 篇、23 条关系和 31 个位置。只在 |Sₑ| ≥ 2 的 6 条关系上计算多位置完整率，共涉及 14 个位置。E09 与 E10 的目标不同，必须分组。</li>
+<li><strong>在单窗内判定。</strong> 对登记片段与候选窗口做 NFKC 规范化、转小写、保留英文字母和数字，提取各自不同的连续九字符片段。交集大小除以登记片段的集合大小。只要路径 p 的前 K 窗中至少一个窗口达到阈值 τ，就令 h(p,s)＝1。单个位置不拼接多个未达标窗口，同一位置也不重复计数。</li>
+<li><strong>两个目标分开计算。</strong> 总命中 H 是所有 h 的和。关系 e 的完整指示量为该组所有 h 的乘积，缺一项就为零。对多位置关系求和得到找齐数 G。另按篇计算各篇召回再等权平均。对有多位置关系的论文，先取篇内完整率再对篇平均。本组每篇至多一条多位置关系，故完整率 C 恰为 G/6。</li>
+<li><strong>按成本向量配对。</strong> 固定样本、K 与 τ，对每条关系都检查 min(K, 可用窗口数) 和计划工具槽数。任一关系不同即不能作为等成本对照。是否使用同一工具集合另列 same_tools。工具槽并不代表实际执行次数、时延或费用。</li>
+<li><strong>记录全部比较。</strong> 当 ΔH × ΔC &lt; 0 时计为反向排序，ΔH＝0 且 ΔC ≠ 0 时计为总命中打平、找齐数不同。两个变化量都取同一路减另一路。K 取 1、2、3、5、10、20，τ 取 40%、60%、80%。比较共享论文、路径和窗口，配对数不能作为独立样本量。</li>
+</ol>
+<h2>三　一次可以重走的推理</h2>
+<p>在<a href="../index.html#compare">工作台</a>恢复默认。甲先查链接并与作者检索交替，乙先顺读作者再读链接。K＝3，τ＝60%，两路使用相同工具，每路各读 47 窗，占 46 个工具槽。</p>
+<div class="overflow"><table>
+<thead>
+<tr>
+<th>检验</th>
+<th>甲、乙总命中</th>
+<th>甲、乙找齐关系</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主样本</td>
+<td>25/31、26/31</td>
+<td>3/6、2/6</td>
+<td>甲独得 D29，补齐 E06。乙独得 D11、F02，E19、E16 仍有缺口。</td>
+</tr>
+<tr>
+<td>去掉 E16 所在论文</td>
+<td>25/29、25/29</td>
+<td>3/5、2/5</td>
+<td>总命中差异消失，分布差异仍在。</td>
+</tr>
+<tr>
+<td>仅三路均可离线重建</td>
+<td>14/18、14/18</td>
+<td>2/4、1/4</td>
+<td>缩小口径后再次出现总数打平。</td>
+</tr>
+<tr>
+<td>去掉 E06 所在论文</td>
+<td>23/29、25/29</td>
+<td>2/5、2/5</td>
+<td>找齐数差异由该篇驱动。</td>
+</tr>
+</tbody>
+</table></div>
+<p>D29 的参照文本只有 14 个不同九字符片段，短片段的高覆盖值得单列。22 次逐篇删除中有 19 次保留反向排序。另三次分别涉及 E06、E16、E19。阈值变为 40% 或 80% 时两路总命中同样打平。534 组主样本等成本对照中只有这 1 组反向排序，另有 12 组总命中相同而找齐数不同。事后发现的反例足以说明两个指标不能互相替代，出现频率不能外推至新领域。</p>
+<h2>四　哪些说法尚无依据</h2>
+<ul>
+<li><strong>完整覆盖的含义有限。</strong> 登记集合未必穷尽全文，也未定义某一命题的最小充分证据集。漏掉位置和原文不存在相应陈述是两个问题。找到全部登记位置也不自动给出语义结论。</li>
+<li><strong>不能从模型一致推出正确。</strong> 两套提示的联合非弃权分别为 1/21、0/21。并列引用与方法使用、赞许分开。缺少独立语义参照，准确率、F1 及语义泛化能力均未估计。</li>
+<li><strong>动作稳定不代表来源隐蔽。</strong> 历史与合成案例的动作数可直接区分，状态措辞也可能提示来源。24 例重排只检验固定候选集上的顺序敏感性。工作台展示来源，适合内部诊断。</li>
+<li><strong>缺件不作为未命中。</strong> D06、N01–N09 对应的 13 项独立保留。D18、D24 保持内部文件指纹。现有 118 个候选中，75 个可本地重建，28 个由官网复算回执支持，15 个仅有封存记录。</li>
+</ul>
+<h2>五　下一批可检验的预期</h2>
+<p>在读取新结果之前，冻结目标作品、原文版本、位置登记规则、主阈值与预算。将同篇施引论文的所有关系留在同一批次，独立保留新领域。预先指定上述两路径在 K＝3、τ＝60% 的 H、C 和逐篇差值。将同一工具顺序下仅改变合并方式的对照另列，以分离首选工具与读窗次序。若新样本没有出现反向排序，应直接报告零次，并保留打平及分母。若某一批次没有多位置关系，将完整率标作不可估计。</p>
+<p>对方法复用、数值比较及作者态度分别给出可接受的证据组合，区分必要位置与可替代位置，再检验同组完整覆盖能否预测主张是否得到充分支持。这一步仍属研究设计，现有完整率仅度量共同定位。</p></main></body></html>
