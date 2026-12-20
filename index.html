@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<meta name="version" content="ScholarInsight V10">
+<meta name="version" content="ScholarInsight V11">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;media-src 'self';base-uri 'none';form-action 'none'">
 <title>ScholarInsight · 学者洞察</title>
@@ -1012,6 +1012,180 @@ body.paused .x-trails *,body.paused .x-trails *::before,body.paused .x-trails *:
  .x-journey~.x-legend{display:none}
 }
 @media(prefers-reduced-motion:reduce){body.paused .x-beam,body.paused .x-star i::after{animation:none!important}}
+
+.ct-wrap {min-width:0}
+.ct-map{height:clamp(186px,17vw,255px);position:relative;overflow:hidden;border-radius:8px;background:radial-gradient(ellipse at 34% 52%,#0c548b,transparent 64%),linear-gradient(108deg,#062049,#07365f 60%,#075964);color:#f0fcff;margin-bottom:18px}
+.ct-map svg{position:absolute;inset:0;fill:none;stroke-width:1.65}
+.ct-map .ct-line{stroke:#66efe4;stroke-dasharray:3 3 74 2 18;animation:ct-stream 3.25s linear infinite;filter:drop-shadow(0 0 4px #49c6ff)}
+@keyframes ct-stream{to{stroke-dashoffset:-100}}
+.ct-fade{stroke:#7791ab;stroke-dasharray:1 3}
+.ct-point{font-size:clamp(14px,1.1vw,17px);font-weight:550;display:flex;align-items:center;gap:10px;position:absolute;line-height:1.1;white-space:nowrap}
+.ct-point i{width:11px;height:11px;border-radius:50%;background:#e5fffd;box-shadow:0 0 7px 3px #56e8ec,0 0 24px 9px #11bbefaa,0 0 0 8px #8cffff29}
+.ct-off{color:#bbccdd}
+.ct-off i{background:#7791ab;box-shadow:0 0 0 5px #7791ab33}
+.ct-F01,.ct-F02{right:77.5%;transform:translate(5.5px,-50%)}
+.ct-F01{top:36.67%}.ct-F02,.ct-p2{top:81.43%}
+.ct-target{left:67.75%;transform:translate(-5.5px,-50%)}.ct-p0{top:18.57%}.ct-p1{top:50%}
+.ct-wrap .ct-source{margin:10px 0 0;padding-top:6px}
+.ct-source blockquote{margin:10px 0;padding:8px 14px;border-left:3px solid #257fbb;font:16px/1.65 Georgia,serif;color:#203d61;overflow-wrap:anywhere}
+.ct-source p{font:14px/1.5 "Segoe UI",sans-serif;color:#3c5f7f}
+.ct-result>div{display:flex;align-items:center;justify-content:space-between}
+.ct-result span{font-size:14px;color:#007473;font-weight:600}
+.ct-result .ct-muted,.ct-note{color:#506a88}
+.ct-note{font-size:14px;line-height:1.7;margin-top:10px}
+.ct-comparison,.ct-history{margin-top:28px;padding-top:22px;border-top:var(--lineX)}
+.ct-diagnostic{margin-top:17px}
+.ct-comparison p,.ct-diagnostic p{font:17px/1.66 var(--kai);color:#364f70;margin:12px 0}
+.ct-scroll{max-width:100%;overflow-x:auto;margin:14px 0;scrollbar-width:thin}
+.ct-scroll table{font-variant-numeric:tabular-nums;min-width:100%}
+.ct-scroll th,.ct-scroll td{text-align:right;padding:8px 10px}
+.ct-scroll th:first-child{text-align:left}
+.ct-scroll thead th[colspan]{text-align:center}
+.ct-comparison .ct-scroll tbody b{color:#00736f}
+.ct-comparison .ct-scroll tbody .ct-negative{color:#9c4914}
+.ct-comparison .ct-scroll tr>*:nth-child(4),.ct-comparison .ct-scroll tr>*:nth-child(7){background:#c8f4ee55}
+@media(max-width:720px){
+ .ct-map{height:176px}.ct-point{gap:8px;font-size:13px}
+ .ct-scroll td,.ct-scroll th{padding:8px 7px;font-size:12px}
+ .ct-comparison .ct-scroll thead tr:first-child th:first-child,.ct-comparison .ct-scroll tbody th{position:sticky;left:0;background:#e7f4fa!important}
+ .ct-comparison p,.ct-diagnostic p{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.ct-map .ct-line{animation:none}}
+/* Report plates and replay controls. */
+.x-trails .x-tabs{justify-content:space-between;gap:0 12px}
+.x-tabs .v-fold{flex:0 0 auto;}
+.x-tabs .v-fold:hover{background:transparent}
+.x-tabs .v-fold[aria-current] {color:#005dc1}
+.v-index{display:flex;flex-wrap:wrap;gap:12px 28px;padding:13px 0 18px;border-bottom:1px solid #377eae40;margin:-8px 0 22px;align-items:center}
+.v-index[hidden]{display:none}
+.v-index a{font-weight:500;color:#355572;font-size:15px}
+.v-index [aria-current],.v-index a:hover{color:#065db4;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#00a099}
+.v-story,.v-scope,.v-extras{font-size:16px;line-height:1.72;color:#183858;font-variant-numeric:tabular-nums}
+.v-story p,.v-extras p,.v-scope p,.v-seed>div,.v-band>div{font:18px/1.72 STKaiti,KaiTi,'Microsoft YaHei',serif;margin:10px 0 16px;color:#2b4b68}
+.v-story .v-insight{margin:14px 0;color:#07556b}
+.v-small,.v-cap,.v-cite,.v-nav,.v-quick,.v-details,.v-index,.v-score,.v-seed b{font-family:'Segoe UI','Microsoft YaHei',sans-serif}
+.v-small,.v-story .v-details{color:#476987;font-size:14px;line-height:1.65}
+.v-small{letter-spacing:.035em}
+.v-story .v-details{margin:14px 0 0}
+#inset :is(.v-story,.v-scope) h2{font:600 clamp(24px,2.1vw,34px)/1.42 'Microsoft YaHei',sans-serif;letter-spacing:-.02em;margin:7px 0 22px;color:#12548c}
+#inset :is(.v-scope,.v-story) h3,#inset .v-extras h3{font-size:clamp(19px,1.62vw,25px);line-height:1.45;margin:0;color:#133e6a}
+#inset .v-head h2{margin:0}
+.v-head,.v-cap,.v-quick{display:flex;align-items:center;justify-content:space-between;gap:10px 22px;flex-wrap:wrap}
+.v-head{margin:27px 0 16px}
+.v-head:first-child{margin:0 0 22px}
+.v-quick{justify-content:flex-start;margin:18px 0 10px}
+.v-nav,.v-cite{display:inline-block;color:#075aa3;font-size:15px;text-decoration:underline;text-decoration-color:#1b90bc45;text-underline-offset:4px}
+.v-nav{font-weight:600}
+.v-nav:hover,.v-cite:hover{color:#00716e;text-decoration-color:currentColor}
+.v-columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4.2vw,74px);align-items:start}
+.v-columns>*{min-width:0}
+.v-night,.v-scope{position:relative;isolation:isolate;background:radial-gradient(ellipse at 0% 92%,#1047a6b8,transparent 67%),radial-gradient(ellipse at 94% 8%,#01889a82,transparent 64%),linear-gradient(108deg,#081b43,#082858 56%,#003755);padding:clamp(20px,2.2vw,36px);color:#f3faff;border-radius:18px 3px;box-shadow:0 15px 30px #09326715}
+.v-cap{font-size:17px;color:#f0fbff}
+.v-cap span{font-size:14px;color:#c7eafa}
+.v-night p,.v-scope p{color:#d0e8fa;margin:15px 0 0;font-size:17px}
+.v-numbers{display:grid;grid-template-columns:minmax(105px,1fr) .57fr .58fr .54fr;align-items:baseline;text-align:right;font-size:17px;line-height:1.5;margin:12px 0 17px}
+.v-numbers span:first-child{text-align:left;font-size:15px}
+.v-numbers strong{font-size:28px;line-height:1.2;font-weight:450;color:#74ffe8}
+.v-numbers>div{display:flex;grid-column:1/-1;margin-top:8px;width:100%;background:#def3ff19;height:6px}
+.v-numbers i{display:block;background:#80acff}
+.v-numbers i+i{background:linear-gradient(90deg,#31caf0,#70ffe3)}
+.v-numbers.v-legend{color:#c2d2eb;font-size:13px;margin:21px 0 0;border-bottom:1px solid #def3ff3b;padding-bottom:7px}
+.v-legend span:nth-child(2){color:#a9c9ff}.v-legend span:nth-child(3){color:#80ffe4}
+.v-seed{display:grid;grid-template-columns:5em 1fr;align-items:baseline;border-top:1px solid #1d6b9633;padding:9px 0}
+.v-seed b,.v-names b,.v-logs b{color:#006d73;font-size:15px}
+.v-seed .v-cite{font-size:13px;letter-spacing:.02em}
+.v-seed>div{margin:0;font-size:17px;line-height:1.5}
+.v-band{display:flex;align-items:center;gap:16px 32px;background:linear-gradient(115deg,#c9edff6b,#c5f6ed66);border-left:3px solid #09a293;margin:24px 0;padding:16px 22px}
+.v-band>div{margin:0}.v-band>.v-nav,.v-band>strong{flex:0 0 auto}.v-band>strong{color:#005777}
+.v-names>div{display:grid;grid-template-columns:1.25fr .6fr 2.65fr auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #2c68972e}
+.v-names small{display:block;color:#496887}
+.v-scope{margin:0 0 22px;padding:clamp(23px,3vw,46px)}
+#inset .v-scope h2{color:#edfcff;margin:10px 0}
+.v-scope .v-quick{margin:19px 0 0}
+.v-scope .v-nav{color:#7affdf;text-decoration-color:#92eeff63}
+.v-scope .v-small{color:#b6d5ff}
+.v-scope .v-nav:hover{color:#fff}
+.v-plot{padding:20px 24px 18px}
+.v-plot svg{display:block;width:100%;overflow:visible;font-size:14px;fill:#c7e4ff;font-family:'Segoe UI',sans-serif;touch-action:pan-y}
+.v-plot .v-cap span i,.v-plot .v-cap span em{display:inline-block;vertical-align:middle;width:15px;height:3px;margin-right:6px;background:#81b8ff}
+.v-plot .v-cap span em{background:#63ffe2}
+.v-slider{display:flex;align-items:center;gap:20px;white-space:nowrap;font-size:14px}
+.v-slider input[type=range]{flex:1;width:80px;min-width:40px;accent-color:#73f7de;cursor:pointer;margin:0;height:32px}
+.v-slider output{min-width:42px;color:#7effe6;font-size:16px;text-align:right}
+.v-score{display:grid;grid-template-columns:1fr repeat(2,1.1fr);align-items:center;margin-top:14px;font-size:15px;text-align:right;line-height:1.38}
+.v-score>*{border-bottom:1px solid #3074a338;padding:10px 0;align-self:stretch;align-content:center}
+.v-score>:nth-child(3n+1){text-align:left}
+.v-score b{color:#225eae;font-size:clamp(23px,2vw,32px);font-weight:500;letter-spacing:-.025em}
+.v-score b:nth-child(3n){color:#007776}
+.v-note strong{display:block;font-size:clamp(28px,3.1vw,50px);font-weight:400;line-height:1.3;margin:30px 0 16px;color:#8affe8}
+.v-note strong i{font-size:18px;font-style:normal}
+.v-route{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 28px;margin-top:20px}
+.v-route>div{display:flex;gap:14px;align-items:center;border-top:3px solid #2e79dc;padding:12px 0}
+.v-route>div:last-child{border-color:#009784}
+.v-route b{font:400 25px 'Segoe UI',sans-serif;color:#1965b3}
+.v-route>div:last-child b{color:#007772}
+.v-logs{background:#ddf3f766;padding:16px 20px}
+.v-logs p{margin:3px 0 0}
+.v-moredata{margin-top:16px;border-top:1px solid #245d8c38;border-bottom:1px solid #245d8c38;padding:13px 0}
+.v-moredata summary{font-weight:600;color:#0b568e;cursor:pointer}
+.v-extras{border-top:1px solid #3074a338;margin-top:24px;padding-top:18px}
+.v-story .tablebox table,.v-extras .tablebox table{min-width:0;width:100%}
+.v-story .tablebox,.v-extras .tablebox{overflow:auto}
+.v-story table :is(td,th),.v-extras table :is(td,th){font-size:15px;padding:11px 8px}
+.x-controls .v-stat{display:block;font-size:15px;color:#07566b;padding:8px 0}
+@media(max-width:1000px){
+ .x-trails .x-tabs{gap:0 7px}
+ .x-tabs small{display:none}
+ .v-columns{gap:22px}
+ .v-names>div{grid-template-columns:1.2fr .6fr 2.1fr auto}
+}
+@media(max-width:820px){
+ .v-columns{grid-template-columns:1fr}
+ .v-names>div{grid-template-columns:1fr auto}
+ .v-names span{grid-column:1/-1}
+ .v-band{flex-direction:column;align-items:start;gap:9px}
+ .v-story .v-sets{gap:3px}
+ .v-story .v-sets button,.v-story .v-variants button{font-size:13px;padding:8px}
+ #inset .v-story h2{font-size:23px}
+ .v-route{gap:12px}
+ .v-route>div{display:block}
+ .v-route b{display:block}
+ .v-route .v-cite{font-size:14px}
+ .v-night{padding:18px}
+ .v-plot .v-cap{font-size:15px;gap:6px}
+ .v-plot .v-cap span{font-size:12px}
+}
+@media(max-width:690px){
+ .x-trails .x-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 5px}
+ .x-trails .x-tabs a:nth-child(n){grid-column:auto;justify-content:center;font-size:14px;padding:8px 0}
+ .v-index{gap:10px 18px;padding-bottom:14px}
+ .v-index a{font-size:14px}
+ .v-story p,.v-extras p,.v-scope p{font-size:16px}
+ .v-story .v-details,.v-story .v-small{font-size:13px}
+ .v-seed{grid-template-columns:4.6em 1fr}
+ .v-numbers{font-size:16px;grid-template-columns:minmax(93px,1fr) .57fr .58fr .54fr}
+ .v-numbers strong{font-size:23px}
+ .v-numbers span:first-child{font-size:14px}
+ .v-slider{gap:9px}
+ .v-score{font-size:14px}
+ .v-story table :is(td,th),.v-extras table :is(td,th){font-size:13px;padding:7px 4px}
+}
+@media(max-width:380px){
+ .x-trails .x-tabs a:nth-child(n){font-size:12px}
+ .v-plot{padding:13px}
+ .v-numbers{grid-template-columns:minmax(88px,1fr) .52fr .58fr .57fr}
+ .v-numbers span:first-child,.v-numbers.v-legend{font-size:12px}
+ .v-score b{font-size:20px}
+}
+body:not([data-screen=graph]) #inset .actions #export.solid{background:transparent!important;color:#065590!important}
+body:not([data-screen=graph]) #inset .actions #export.solid:hover{color:#00635f!important;box-shadow:inset 0 -1px currentColor}
+#v-example{margin:14px 0 0;padding:14px 19px;background:#d9f2ff65;border-left:3px solid #2078ba;font:17px/1.65 STKaiti,KaiTi,'Microsoft YaHei',serif}
+#v-example b{font-family:'Microsoft YaHei',sans-serif;font-size:15px;color:#12548c}
+.v-story .v-plot svg text{font-size:15px}
+@media(max-width:480px){.v-story .v-plot svg text{font-size:17px}}
+
+
+.v-comp{display:inline-block;margin:10px 0 0;font-size:14px;color:#087281;text-decoration:underline;text-underline-offset:4px}#info a.v-comp{color:#08637d}
 </style></head>
 <body data-screen="home">
 <div id="overture" hidden>
@@ -1047,9 +1221,9 @@ body.paused .x-trails *,body.paused .x-trails *::before,body.paused .x-trails *:
 <div class="rail landing-foot">
 <div class="indices">
 <a href="#select"><b>02</b> 代表作</a>
-<a href="#graph"><b>22</b> 核心施引论文</a>
-<a href="#impact/pool"><b>40</b> 待核标题</a>
-<a href="#evidence" id="coreOnly"><b>31</b> 核心位置</a>
+<a href="#impact/pool"><b>153</b> 施引候选</a>
+<a href="#impact/read"><b>44</b> 正文匹配</a>
+<a href="#impact/report"><b>27</b> 新增样本</a>
 </div>
 <div class="landing-controls">
 <button id="replayFilm" type="button" title="重播开场" aria-label="重播开场"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.3 10A8 8 0 1 1 6 17"/><path d="m12.6 7.8 1.25 3 3.05 1.3-3.05 1.25-1.25 3-1.25-3-3.05-1.25 3.05-1.3Z" fill="currentColor" stroke="none"/></svg><span>重播开场</span></button>
@@ -1058,7 +1232,7 @@ body.paused .x-trails *,body.paused .x-trails *::before,body.paused .x-trails *:
 <div id="inset" class="rail">
 <div class="sectiontitle"><div class="identity"><h1 id="heading"></h1><small id="sub"></small></div><div class="actions"><a id="impactLink" hidden></a><button id="reset">恢复默认</button><button id="export" class="solid">导出当前表 ↓</button></div></div>
 <div id="page"></div>
-<footer>ScholarInsight　 /　 学者洞察 <span>固定样本　·　V10　·　2026.12</span></footer>
+<footer>ScholarInsight　 /　 学者洞察 <span>课程报告　·　V11　·　2026.12</span></footer>
 </div></main>
 <dialog id="detail" aria-labelledby="detailTitle"><form method="dialog"><button aria-label="关闭" class="close">×</button></form><div id="view"></div></dialog>
 <dialog id="quick" aria-label="搜索研究资料"><form method="dialog"><button class="close" aria-label="关闭">×</button></form><label for="query">搜索研究资料</label><input id="query" type="search" placeholder="输入题名、学者、证据编号或 SHA256" autocomplete="off"><div id="results"></div></dialog>
@@ -1111,7 +1285,7 @@ function compare(){
  out=[['关系','引用方','位置','目标','阈值%','窗口上限','样本范围或删除论文ID','路径A','路径B','A首次窗口','B首次窗口','A命中','B命中','A每条关系读窗（同一关系只计一次）','B每条关系读窗（同一关系只计一次）','A组内齐全','B组内齐全']];
  multi.forEach(([e,ps])=>ps.forEach(p=>out.push([e,D.anchors[p][0],p,id(D.anchors[p][1]),s.t,s.k,s.scope,s.a,s.b,...[s.a,s.b].map(r=>D.hits[s.t][r][p][0]||''),+hit(s.a,p),+hit(s.b,p),...[s.a,s.b].map(r=>Math.min(s.k,D.routes[r][e][0])),...[s.a,s.b].map(r=>+(n(r,ps)===ps.length))])));
  const worksNow=new Set(g.map(([e,ps])=>D.anchors[ps[0]][0])).size;
- $('#page').innerHTML='<p class="lead">在 '+worksNow+' 篇施引论文的 '+g.length+' 条引用关系中，比较两条路径找回的片段与找全的关系。</p>'+
+ $('#page').innerHTML='<p class="lead">在历史样本中，从 '+worksNow+' 篇施引论文的 '+g.length+' 条引用关系中比较两条路径找回的片段与找全的关系。</p>'+
  '<section class="settings"><div class="chooser">'+chooser('a')+'<button id="swap" class="vs" aria-label="交换路径">⇄</button>'+chooser('b')+'</div><div class="filters">'+preset('k','窗口上限',[1,2,3,5,10,20])+preset('t','交叠阈值',[40,60,80])+scopeSelect()+'</div></section>'+
  '<section id="budgetFig"></section><div class="finding" role="status">'+reason+'</div><section class="readingSection"><div class="titlebar"><h2>逐条查看引用证据</h2><div class="inline"><span class="muted">实色命中　虚线未命中</span><button id="more">'+(s.all?'只看多位置':'全部 '+g.length+' 条')+'</button></div></div>'+
  table(['关系','路径 A','路径 B'],multi.map(([e,ps])=>['<a class="mono deep" href="#graph/'+e+'">'+e+' ↗</a><div class="count more">'+papers[D.anchors[ps[0]][0]].loc[2]+'</div>',cells(s.a,ps,'a'),cells(s.b,ps,'b')]),'matrix')+
@@ -1144,7 +1318,7 @@ function show(p){
  dialog.scrollTop=0;
 }
 function indexPage(){
- $('#page').innerHTML='<p class="lead">从论文题名、片段释义或文件指纹查找原文位置。点选版本或年份可缩小范围。</p><section class="bibliography"><div class="inline filterwrap"><input id="term" class="search" type="search" aria-label="搜索证据" placeholder="编号、题名、释义或 SHA256" value="'+E(s.term)+'"><select id="tier" aria-label="范围">'+Object.entries({all:'全部范围',core:'主分析',extended:'扩展',exclude:'排除'}).map(([v,k])=>opt(v,k,s.tier)).join('')+'</select><select id="version" aria-label="版本">'+Object.entries({all:'所有类别',...versions}).map(([v,k])=>opt(v,k,s.version)).join('')+'</select></div><div id="years"></div><p class="muted" id="total" role="status"></p><div id="hits"></div></section>';
+ $('#page').innerHTML='<p class="lead">历史样本中，22 篇施引论文形成 23 条关系，登记 31 处核心引文。其他位置按扩展和排除范围单列。</p><section class="bibliography"><div class="inline filterwrap"><input id="term" class="search" type="search" aria-label="搜索证据" placeholder="编号、题名、释义或 SHA256" value="'+E(s.term)+'"><select id="tier" aria-label="范围">'+Object.entries({all:'全部范围',core:'历史核心',extended:'扩展',exclude:'排除'}).map(([v,k])=>opt(v,k,s.tier)).join('')+'</select><select id="version" aria-label="版本">'+Object.entries({all:'所有类别',...versions}).map(([v,k])=>opt(v,k,s.version)).join('')+'</select></div><div id="years"></div><p class="muted" id="total" role="status"></p><div id="hits"></div></section>';
  function list(){
   const series=Object.entries(D.anchors).filter(([p,r])=>(s.tier==='all'||r[3]===s.tier)&&(s.version==='all'||r[4]===s.version)&&[p,r[0],r[2],r[5],D.titles[r[0]],D.notes[p]?.text,id(r[1])].join(' ').toLowerCase().includes(s.term.trim().toLowerCase()));
   yearPlot(series);
@@ -1153,7 +1327,7 @@ function indexPage(){
   $$('[data-v]').forEach(el=>el.onclick=()=>{const key=el.dataset.v;s.version=s.version===key?'all':key;s.year='';$('#version').value=s.version;list();$('[data-v="'+key+'"]').focus({preventScroll:true})});
   out=[['编号','引用方ID','引用论文','目标','关系','版本','范围','物理页','预期SHA256','来源'],...items.map(([p,r])=>[p,r[0],D.titles[r[0]],r[1],r[2],versions[r[4]],r[3],r[7].join('、'),r[5],r[6]])];
   $('#total').textContent=(s.year?s.year+' 年　·　':'')+items.length+' 个位置　/　'+new Set(items.map(([_,r])=>r[0])).size+' 篇论文';
-  $('#hits').innerHTML=items.length?table(['位置','施引论文','书目','物理页','范围'],items.map(([p,r])=>['<button class="chip hit a" data-p="'+p+'">'+p+'</button>','<button class="titlelink celltitle" data-p="'+p+'">'+E(D.titles[r[0]])+'</button><div class="count">'+(r[2]||'排除')+'　/　'+r[9]+'　/　'+r[0]+'</div>',id(r[1])+'<div class="count">'+versions[r[4]]+'</div>',r[7].join('、'),'<span class="badge '+(r[3]==='core'?'':'warn')+'">'+({core:'主分析',exclude:'排除',extended:'扩展'})[r[3]]+'</span>'])):'<p>没有匹配项，请改用其他关键词或恢复默认。</p>';
+  $('#hits').innerHTML=items.length?table(['位置','施引论文','书目','物理页','范围'],items.map(([p,r])=>['<button class="chip hit a" data-p="'+p+'">'+p+'</button>','<button class="titlelink celltitle" data-p="'+p+'">'+E(D.titles[r[0]])+'</button><div class="count">'+(r[2]||'排除')+'　/　'+r[9]+'　/　'+r[0]+'</div>',id(r[1])+'<div class="count">'+versions[r[4]]+'</div>',r[7].join('、'),'<span class="badge '+(r[3]==='core'?'':'warn')+'">'+({core:'历史核心',exclude:'排除',extended:'扩展'})[r[3]]+'</span>'])):'<p>没有匹配项，请改用其他关键词或恢复默认。</p>';
   $('#export').disabled=!items.length;
  }
  ['term','version','tier'].forEach(k=>$('#'+k).oninput=e=>{s[k]=e.target.value;s.year='';list()});list()
@@ -1161,9 +1335,9 @@ function indexPage(){
 
 function choice(){
  const topics=['机器翻译','领域适配','时态一致性','多方面提示'], titles={W3049491733:'领域适配综述',W4392616472:'MAPS 方法论文',W4285602417:'文档级机器翻译图上下文论文'};
- $('#page').innerHTML='<p class="lead">185 条书目中，47 篇通过身份与版本筛选。改变研究主题或候选池深度，观察代表作组合的变化。</p>'+
+ $('#page').innerHTML='<p class="lead">185 条发表记录中，47 篇通过身份与版本筛选。在同一批记录的 736 组设置中，MAPS 每次入选。领域适应综述仅在包含领域适应主题且候选池至少有 4 篇时入选，共 352 次。</p>'+
  '<section class="selection"><div class="subject"><h2>研究主题</h2><div class="opt">'+topics.map((v,i)=>'<label><input class="topic" type="checkbox" '+(s.mask[i]==='1'?'checked':'')+'> '+v+'<span class="muted">'+[41,4,0,1][i]+' 篇</span></label>').join('')+'</div><div id="poolchart"></div><input aria-label="候选池深度" type="range" min="2" max="47" id="pool" value="'+s.pool+'"><div class="limits"><span>2</span><span>47</span></div><p class="hint" id="poolnote"></p></div>'+
- '<div class="picked"><h2>入选作品</h2><div id="chosen" class="rank" aria-live="polite"></div><p class="hint">原始设置选用全部四个主题，池深为 30。每篇论文可以命中多个主题。</p></div></section>'+
+ '<div class="picked"><h2>入选作品</h2><div id="chosen" class="rank" aria-live="polite"></div><p class="hint">主运行取全部四个主题和前 30 篇候选，以主题互补性选取两篇代表作。736 组设置共享同一批论文，入选频次反映参数敏感性。</p></div></section>'+
  '<section class="readingSection"><div id="languages"></div><details><summary>表 16 的逐方向数值与剔除结果</summary><p class="note">本表固定比较原论文中的 MAPS 与 CompTra。差值为前者减后者，最后一列为移除该方向后的其余九个方向均值。</p>'+table(['方向','MAPS','CompTra','差值','剔除后均值'],D.metric)+'</details></section>';
  translationPlot();
  function draw(){s.mask=$$('.topic').map(b=>+b.checked).join('');s.pool=+$('#pool').value;selectionPlot();const ch=D.sel[s.mask+'.'+s.pool];$('#chosen').innerHTML=ch.map((w,i)=>{
@@ -1176,7 +1350,7 @@ function stability(){
  const labels={ALL:'全部状态',REAL:'历史状态',SYNTHETIC:'合成状态'},models={all:'三个案例',D05:'D05',D14:'D14',D20:'D20'},methods={FixedRule:'首选规则',EvidenceGraphRule:'证据图规则',V2:'V2 本地',LocalFirst:'首个合格',LocalLex:'合格词序',GuardedGraph:'受限图规则',AlwaysStop:'始终停止'},causes={DEEPSEEK_ORDER:'DeepSeek 换序',QWEN_ORDER:'Qwen 换序',MODEL_SPLIT:'模型分歧',BOTH_ORDER:'两者换序',CONSENSUS_YES:'一致肯定',CONSENSUS_NO:'一致否定',TIE:'同分'};
  const acts=D.agents.filter(r=>r[0]===s.group),model=D.models.filter(r=>s.model==='all'||r[0]===s.model);
  const draw=(name,id,opts)=>'<div class="titlebar"><h2>'+name+'</h2><select aria-label="'+name+'" id="'+id+'">'+Object.entries(opts).map(([v,l])=>opt(v,l,s[id])).join('')+'</select></div>';
- $('#page').innerHTML='<p class="lead">分别观察候选顺序对动作选择的影响，以及两种提问方式下模型判断的变化。</p><section class="panel">'+draw('七种策略对候选顺序的反应','group',labels)+'<div id="strategies"></div><details><summary>查看策略的逐项计数</summary>'+table(['策略','全序稳定 / 案例','改变 / 非原序','原序停止','超当前范围 / 排列'],acts.map(r=>[methods[r[1]],r[4]+' / '+r[2],r[5]+' / '+r[6],r[7]+' / '+r[2],r[8]+' / '+r[3]]))+'<p class="note">候选数已能区分历史与合成状态，文字也可能透露来源。这里只检查顺序变化。始终停止也可实现全序稳定，不能据此判断任务质量。超当前离线范围的提议不计为历史违规。</p></details></section><section class="panel">'+draw('同一窗口下的两种提问','model',models)+'<div id="prompts"></div><details><summary>逐个查看窗口和判断</summary><p class="muted">两模型各做两种选项顺序。表中“换序”表示调换选项后判断方向改变。跨提示变号最多 4 路。</p>'+table(['案例','窗口','问题','直接提问','对照提问','跨提示变号'],model.map(r=>[r[0],r[1].split('+').map(k=>({sentence:'句',paragraph:'段',extended:'扩展'})[k]).join('＝'),({reuse:'复用',praise:'赞许',joint:'并列引用'})[r[2]],causes[r[3]],causes[r[4]],r[5]+' / 4']))+'</details></section>';
+ $('#page').innerHTML='<p class="lead">历史决策实验记录候选顺序和提问方式的影响。查看本轮 <a href="#impact/read" class="v-cite">动态选读实验 ↗</a> 或 <a href="#impact/case" class="v-cite">三模型比较方向误判 ↗</a>。</p><section class="panel">'+draw('七种策略对候选顺序的反应','group',labels)+'<div id="strategies"></div><details><summary>查看策略的逐项计数</summary>'+table(['策略','全序稳定 / 案例','改变 / 非原序','原序停止','超当前范围 / 排列'],acts.map(r=>[methods[r[1]],r[4]+' / '+r[2],r[5]+' / '+r[6],r[7]+' / '+r[2],r[8]+' / '+r[3]]))+'<p class="note">候选数已能区分历史与合成状态，文字也可能透露来源。这里只检查顺序变化。始终停止也可实现全序稳定，不能据此判断任务质量。超当前离线范围的提议不计为历史违规。</p></details></section><section class="panel">'+draw('同一窗口下的两种提问','model',models)+'<div id="prompts"></div><details><summary>逐个查看窗口和判断</summary><p class="muted">两模型各做两种选项顺序。表中“换序”表示调换选项后判断方向改变。跨提示变号最多 4 路。</p>'+table(['案例','窗口','问题','直接提问','对照提问','跨提示变号'],model.map(r=>[r[0],r[1].split('+').map(k=>({sentence:'句',paragraph:'段',extended:'扩展'})[k]).join('＝'),({reuse:'复用',praise:'赞许',joint:'并列引用'})[r[2]],causes[r[3]],causes[r[4]],r[5]+' / 4']))+'</details></section>';
  strategyPlot(acts,methods);promptPlot(model);
  for(const tb of $$('#page table')){
   const heads=Array.from(tb.querySelectorAll('th'),h=>h.textContent);
@@ -1188,7 +1362,7 @@ function stability(){
 $('#export').onclick=()=>{
  const csv=out.map(row=>row.map(x=>'"'+(escKey.test(String(x))?"'":'')+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
- const a=document.createElement('a');a.download='ScholarInsight_'+section+'.csv';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)
+ const a=document.createElement('a');a.download='ScholarInsight_'+(section==='impact'?location.hash.slice(1).split('/').slice(0,2).join('_'):section)+'.csv';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)
 };
 
 // A single score, measured in seconds. No video, font request or image download.
@@ -2348,6 +2522,7 @@ function detailMap(){
   '<div class="sideActs"><button class="solid" data-p="'+p+'">查看定位详情　↗</button><button id="goCompare">对照检索路径　→</button></div>'+
   '<button class="textbtn" id="coreIndex" data-id="'+w+'">查看该论文的全部登记位置 ↗</button>'
  }
+ if(e==='E16')el.querySelector('.jump')?.insertAdjacentHTML('afterend','<a href="#impact/case" class="v-comp">CompTra 核查　·　撤回 F01 或 F02 ↗</a>');
  el.dataset.work=chart.paper;
  el.scrollTop=0;
  if(unfolded&&matchMedia('(min-width:931px)').matches)el.scrollTop=Math.max(0,el.querySelector('.jump').offsetTop-78);
@@ -2946,10 +3121,256 @@ function shelves(docs){
 }
 
 
+const Study=(function studyScope(){
+ const cite=(href,title)=>`<a class="v-cite" target="_blank" rel="noreferrer noopener" href="${E(href)}">${E(title)} ↗</a>`;
+ const to=(path,label)=>`<a class="v-nav" href="#${path}">${label} ↗</a>`;
+ const seeds=[
+ ['S210406951-01','综述沿革','Saunders 回顾 2020 年综述如何扩充早期工作。','2104.06951v2',3],
+ ['M251011919-05','实验纳入','Zebaze 等把 MAPS 纳入五种提示策略，生成微调数据。','2510.11919v1',7],
+ ['M250914008-01','策略评价','Hammoud 等肯定多候选生成与筛选，未说明复现。','2509.14008v1',3],
+ ['M250709259-02','基线使用','Su 等将 MAPS 列为幽默翻译实验基线。','2507.09259v1',7],
+ ['M250709259-08','比较方向','同一实验中，HDM 的三项自动评分均高于 MAPS。','2507.09259v1',8]
+ ];
+ const names=[
+ ['Benoît Sagot','Inria 团队负责人','参与实验','团队用 MAPS 生成微调所需的推理轨迹。','2510.11919v1',7,'M251011919-05','https://www.college-de-france.fr/fr/chaire/benoit-sagot-informatique-et-sciences-numeriques-chaire-annuelle/biography'],
+ ['Michael Witbrock','奥克兰大学教授','比较基线','团队在幽默翻译主实验中使用 MAPS。','2507.09259v1',7,'M250709259-02','https://profiles.auckland.ac.nz/m-witbrock'],
+ ['Bernard Ghanem','KAUST 教授','策略评价','团队肯定候选生成与选择策略。','2509.14008v1',3,'M250914008-01','https://www.kaust.edu.sa/en/study/faculty/bernard-ghanem'],
+ ['André F. T. Martins','ELLIS 会士','并列举例','论文将 MAPS 与其他机器翻译研究并列。','2504.12140v2',1,'M250412140-01','https://ellis.eu/programs/natural-language-processing'],
+ ['André F. T. Martins','ELLIS 会士','方法介绍','论文介绍利用已有知识消解歧义，与 MAPS 正式版同年。','2412.04205v2',3,'M241204205-02','https://andre-martins.github.io/']
+ ];
+ const paper=(arxiv,p)=>`https://arxiv.org/pdf/${arxiv}#page=${p}`;
+ const counts=[['施引候选',25,128,153,'98 条缺可用链接，3 条超出年份范围'],['解析全文',8,44,52,'4 篇未匹配书目，4 篇只有书目'],['定位正文引文',6,38,44,'匹配率 84.6%，占全部候选的 28.8%'],['新增分析样本',4,23,27,'4 篇与历史重合，12 篇同年，1 篇同名风险']];
+ const summary=()=>`<div class="v-scope"><div class="v-small">研究总览　 /　 2026.12.16　采集快照</div>
+ <h2>153 条线索，44 篇找到了正文引文</h2>
+ <p>王瑞合著的两篇机器翻译代表作，一篇记录研究沿革，一篇把 MAPS 带入后续实验。系统先将书目和正文对上，再追读方法与结果。</p>
+ <div class="v-quick">${to('impact/report','查看 27 篇新增样本的筛选过程')}${to('impact/read','重放动态选读')}${to('impact/case','核对 CompTra 比较方向')}</div></div>`;
+ function report(){
+  out=[['检索阶段','领域适应综述','MAPS','合计','说明'],...counts,['参照位置','引用性质','用途','原文','页码'],...seeds.map(([k,n,t,id,p])=>[k,n,t,paper(id,p),p]),['学者','身份','用途','编号','原文'],...names.map(([n,t,b,desc,id,p,k])=>[n,t,b,k,paper(id,p)])];
+  return `<div class="v-story"><div class="v-small">主运行　/　2026.12.16　·　课程报告第 3–6 页</div><h2>从 153 条线索追到 44 篇施引论文</h2>
+   <div class="v-columns"><section class="v-night"><div class="v-cap">书目与正文逐层匹配 <span>篇数按代表作分列</span></div>
+   <div class="v-numbers v-legend"><span>检索阶段</span><span>综述</span><span>MAPS</span><span>合计</span></div>
+   ${counts.map(([n,a,b,t])=>`<div class="v-numbers"><span>${n}</span><span>${a}</span><span>${b}</span><strong>${t}</strong><div><i style="width:${a/1.53}%"></i><i style="width:${b/1.53}%"></i></div></div>`).join('')}
+   <p>44 篇用于比较选读策略。依次剔除 4 篇与历史样本重合、12 篇同年发表及 1 篇存在同名署名风险的论文，剩下 27 篇用于分析新增发现。</p></section>
+   <section><h3>5 处明确证据，来自 4 篇论文</h3>
+   <p>44 篇共生成 81 个候选窗口。实际读到的 68 窗里，63 窗只记为提及或语境待核。其余 5 窗成为对比选读策略的参照位置。</p>
+   ${seeds.map(([id,n,t,ar,p])=>`<div class="v-seed"><b>${n}</b><div>${t}<br>${cite(paper(ar,p),id+' · 第 '+p+' 页')}</div></div>`).join('')}
+   </section></div>
+   <div class="v-band"><div>98 条记录缺少支持的全文链接，3 条年份不符。52 篇解析成功，其中 4 篇没匹配到书目，4 篇只匹配了书目。<b>44 / 52 = 84.6%</b>，按全部候选计算为 <b>44 / 153 = 28.8%</b>。</div>${to('impact/pool','查看去重后的 40 个标题')}</div>
+   <div class="v-head"><h3>四位学者参与的五篇论文，两篇明确使用了 MAPS</h3>${to('impact/cases','查看同年定向补查')}</div>
+   <p>从 200 个规范化姓名中，回查论文署名、机构和名录。姓名链接到身份依据，编号链接到论文原文。研究行为归到作者团队。</p>
+   <div class="v-names">${names.map(([n,t,b,desc,id,p,k,u])=>`<div><div>${cite(u,n)}<small>${t}</small></div><b>${b}</b><span>${desc}</span>${cite(paper(id,p),k)}</div>`).join('')}</div>
+   <div class="v-head"><h3>覆盖与遗漏</h3>${to('select','复查 736 组代表作选择')}</div>
+   <p>同一篇论文可支持不同判断。历史图谱用 22 篇论文比较 23 条关系、31 处登记引文，和本轮 44 篇有交集。早期另有 10 份指定版本 PDF 未取得，影响 13 项历史任务，均保留待核。</p>
+   <div class="v-quick">${to('impact/read','对比阅读预算')}${to('impact/trace','追溯混合微调')}${to('impact/industry','查看外部复用')}${to('compare/reversal','查看唯一一次排序反转')}</div></div>`;
+ }
+ const gpdf='https://aclanthology.org/2024.wmt-1.123.pdf#page=7';
+ const gh='https://github.com/ArmelRandy/compositional-translation/blob/4144e29029a74032be91127e395093165757034e/comptra/';
+ function industry(st){
+  const g=!st.off.has('G4');
+  const scores=[['英译德','1.91','1.75','1.27'],['英译中','3.25','3.32','2.75'],['英译日','2.19','1.94','1.73']];
+  const headline=g?'Google 团队用 Gemini 1.5 Pro 复现 MAPS':'能确认比较基线，复现细节待核';
+  out=[['G4 实现段','核查结果','原表'],[g?'保留':'撤去',headline,gpdf],['方向','MAPS','SBYS 初稿','SBYS 校对后'],...scores];
+  return `<section class="v-story"><div class="v-small">产业与开源　/　课程报告第 19–21 页</div>
+   <h2 aria-live="polite">${headline}</h2>
+   <div class="v-columns"><article><p>${g?'Briakou 等沿用原仓库的提示词，把 MAPS 作为 SBYS 的比较基线。这项证据支持研究复现，商业部署情况未知。':'比较段和分数表仍保留，能确认 MAPS 参与了实验。缺少实现段，无法判断模型与提示词来源。'}</p>
+   <label class="x-switch"><input type="checkbox" data-keys="G4" ${g?'checked':''}>保留第 7 页实现段 G4</label>
+   <div class="v-quick">${cite(gpdf,'论文第 7 页 · 表 5')}${cite(gpdf.replace('=7','=10'),'原文书目')}</div></article>
+   <aside><h3>校对后，SBYS 在三个方向上得分更低</h3>${table(['方向','MAPS','SBYS 初稿','校对后'],scores)}
+   <p>MetricX 越低越好。英译中的初稿得分高于 MAPS，校对后才反超。</p></aside></div>
+   <div class="v-head"><h3>从代码追到资源使用</h3>${to('impact/case','核对论文中的方法与性能')}</div>
+   <p>CompTra 仓库的 ${cite(gh+'sampler.py#L337-L338','调用分支')} 指向 MAPS。${cite(gh+'sampler.py#L919-L943','函数体')} 实现示例、关键词、主题三类提示。${cite(gh+'prompts/maps.py#L166-L197','取句代码')} 说明资源如何被读取，具体翻译方法要回查 F01。</p>
+   <div class="v-band"><strong>33 个仓库</strong><div>11 个数据仓库中，4 个 MAPS 专用分区来自${cite('https://github.com/ArmelRandy/llm-reasoning-mt/blob/1dd38c3daea18400e7c7ad3ff7e9fbeb0967b1d3/README.md#L34-L163','同一项目')}，合并为 1 项复用。另有 1 个使用混合策略。22 个模型仓库均缺少确认训练用途的充分材料。</div></div>
+   <p>12 月 18 日补查到的 8 个数据仓库已包含在前述 11 个中。5 条社交平台动态里，4 条可见转发来自同一条论文公告，1 条内容未知。</p></section>`;
+ }
+ return {summary,report,industry,cite,to}
+})();
+
+const Reading=(function readStudy(){
+ const budget=[
+ [1,44,15567,2,44,15608,2],[2,54,18963,3,54,19004,3],[3,59,20643,3,59,20575,4],
+ [4,63,21868,3,62,21492,4],[5,67,23174,4,65,22449,5],[6,70,24202,4,66,22768,5],
+ [7,73,24929,5,67,23087,5],[8,76,25957,5,68,23406,5],[9,77,26276,5,68,23406,5],
+ [10,78,26595,5,68,23406,5],[11,79,26914,5,68,23406,5],[12,80,27150,5,68,23406,5]
+ ];
+ const matches=[12,68,23515,4,68,23406,5];
+ const variants=[
+  ['保留原文','08','HDM 在三个自动评价维度上领先','确认采用及正面评价，HDM 领先。','基线名单与结果句都在。系统读到第三窗后停止，余下 5 窗不再读取。'],
+  ['删去基线用语','03','无法确认 MAPS 的基线用途','暂缓确认采用。','去掉 as our baselines 后，比较语句失去优先权。第三步改读表格，抽取的纯文本无法可靠对应分数和方法。'],
+  ['改为中性比较','03','保留基线用途及正面评价','确认采用，暂不判断排名。','把“优于所有基线”改成“与所有基线比较”。中性表达不满足结果句规则，第三步改读表格。'],
+  ['删去正面评价','08','基线用途与实验方向仍明确','报告漏报了实际采用。','只删掉表示先进性的插入语，实验操作仍在。选读日志确认了采用，报告模板却要求同时出现正面评价，于是漏掉这一事实。']
+ ];
+ const {cite,to}=Study;
+ const evidence='https://arxiv.org/pdf/2507.09259v1#page=';
+ const number=x=>x.toLocaleString('en-US');
+ const btn=(a,v,t,on)=>`<button type="button" data-act="${a}" data-value="${v}" aria-pressed="${on}">${t}</button>`;
+ function example(st){
+  const n=st.cap;
+  const msg=n===1?'只读 01，第 2 页是并列引用。系统继续保留“是否采用”的问题。':n===2?'读到 02，第 7 页确认基线用途和正面评价，实验排名待核。':'依次读 01、02、08。第 7 页确认 MAPS 在基线名单中，第 8 页报告 HDM 的三项自动评分均优于所有基线。系统在第 3 步停止。';
+  return '<b>Su 等 · 幽默翻译　 /　动态选读 '+Math.min(3,n)+' 窗</b>　'+msg+'　'+cite(evidence+(n===1?2:n===2?7:8),'对应原文');
+ }
+ function result(st){
+  const [n,a,c,h,b,d,j]=st.pair?matches:budget[st.cap-1];
+  const insight=st.pair?'逐篇配平后，动态选读多命中的仍是 Su 等的实验比较句。':n===12?'两条路径都命中 5 处参照。选读量下降 15%，节省全部来自两篇论文。':n===1?'只读首窗，两种策略都找到综述沿革和策略评价。':n===2?'第二窗确认了基线用途，相对表现仍待核。':n===3?'多找到 1 处实验比较句，同时漏掉另一篇的方法细节。':n===4?'动态选读提前获得实验比较句，尚未读到第五处参照。':n<7?'动态选读在第 5 窗找齐参照，按页顺读要到第 7 窗。':'两种策略均已找齐 5 处参照，继续增加上限主要影响选读量。';
+  return `<div class="v-small">44 篇施引论文　/　${st.pair?'逐篇配平实际窗口数':'每篇上限 '+n+' 窗'}</div>
+  <div class="v-score"><span></span><span>按页顺读</span><span>动态选读</span>
+  <span>选读窗口</span><b>${a}</b><b>${b}</b>
+  <span>累计字符</span><b>${number(c)}</b><b>${number(d)}</b>
+  <span>参照命中</span><b>${h} / 5</b><b>${j} / 5</b></div>
+  <p class="v-insight">${insight}</p>`
+ }
+ function plot(st){
+  const x=i=>43+i*40, y=v=>193-(v-40)*4;
+  const curve=(key,color)=>`<path stroke="${color}" fill="none" stroke-width="3" stroke-linejoin="round" d="${budget.map((r,i)=>(i?'L':'M')+x(i)+' '+y(r[key])).join(' ')}"/>${budget.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r[key])}" r="3" fill="${color}" />`).join('')}`;
+  return `<div class="v-night v-plot"><div class="v-cap">实际选读窗口数 <span><i></i>顺读　<em></em>动态</span></div>
+  <svg viewBox="0 0 521 231" role="img" aria-label="每篇上限从 1 到 12 窗。顺读总量从 44 升至 80，动态选读在上限达到 8 窗时稳定在 68。">
+  ${[40,50,60,70,80].map(v=>`<path d="M43 ${y(v)}H483" stroke="#b9e3ff" opacity=".17"/><text x="11" y="${y(v)+5}">${v}</text>`).join('')}
+  ${curve(1,'#81b8ff')}${curve(4,'#63ffe2')}
+  ${budget.map(([n],i)=>`<text x="${x(i)}" y="218" text-anchor="middle">${n}</text>`).join('')}
+  <g id="v-focus">${marker(st)}</g>
+  ${budget.map(([n],i)=>`<rect x="${x(i)-20}" y="9" width="40" height="220" fill="transparent" data-act="cap" data-value="${n}" style="cursor:pointer"><title>${n} 窗上限，顺读 ${budget[i][1]}，动态 ${budget[i][4]}</title></rect>`).join('')}</svg>
+  <label class="v-slider">每篇上限<input type="range" id="v-limit" min="1" max="12" step="1" value="${st.cap}" aria-label="每篇选读上限"><output for="v-limit">${st.cap} 窗</output></label></div>`;
+  function marker(s){
+   const i=s.cap-1,r=budget[i];
+   return `<path d="M${x(i)} 15V196" stroke="#ffffff" stroke-dasharray="4 4" opacity=".6"/>${[1,4].map((k,j)=>`<circle cx="${x(i)}" cy="${y(r[k])}" fill="#0d355f" stroke="${j?'#63ffe2':'#81b8ff'}" stroke-width="3" r="${j?4:7}"/>`).join('')}`
+  }
+ }
+ function refresh(st){
+  const k=st.cap;
+  $('#v-result').innerHTML=result(st);
+  $('.v-slider output').textContent=k+' 窗';
+  $('#v-limit').value=k;$('#v-example').innerHTML=example(st);
+  $('#v-focus').innerHTML=plot(st).split('<g id="v-focus">')[1].split('</g>')[0];
+  $$('.v-sets button').forEach(b=>b.setAttribute('aria-pressed',st.pair?b.dataset.act==='match':+b.dataset.value===k));
+  save(st)
+ }
+ function save(st){
+  out=[['每篇上限','顺读窗口','顺读字符','顺读命中(共5)','动态窗口','动态字符','动态命中(共5)','对照类型','当前选择'],...budget.concat([matches]).map((r,i)=>[...r,i===12?'逐篇配平':'相同上限',(st.pair?i===12:i+1===st.cap)?'是':'']),['措辞对照','第三窗','选读日志','报告判断','说明'],variants[st.variant]];
+ }
+ function view(st){
+  save(st);
+  const [label,end,log,conclusion,why]=variants[st.variant];
+  return `<div class="v-story"><div class="v-head"><h2>两种读法，能找到多少证据？</h2>
+   <div class="x-pills v-sets">${[[1,'单窗口'],[3,'等读 59 窗'],[12,'主运行']].map(([v,t])=>btn('cap',v,t,st.cap===v&&!st.pair)).join('')}${btn('match','pair','逐篇配平',st.pair)}</div></div>
+   <div class="v-columns">${st.pair?`<div class="v-night v-note"><div class="v-cap">控制实际阅读量　 /　 附录 C.4</div><strong>68 <i>窗</i>　=　68 <i>窗</i></strong><p>把顺读在每篇论文上能读的窗口数，限制为动态选读在该篇实际读到的数量。两条路径读了同样多的窗口，第三步的选择仍然影响结论。</p></div>`:plot(st)}
+   <section id="v-result" aria-live="polite">${result(st)}</section></div>
+   <div id="v-example" aria-live="polite">${example(st)}</div>
+   <p class="v-details">一窗指一段原文及其上下文。5 处参照来自主运行的日志。窗口数与字符数只计入选读的文本，未计下载、解析和人工复核。图表数据见报告表 11。</p>
+   <details class="v-moredata"><summary>少读的 12 窗来自哪两篇论文？</summary>
+   <p>每篇上限 12 窗，80 窗降到 68 窗，累计字符减少 13.8%。Su 等少读 5 窗，Zebaze 等少读 7 窗，剔除这两篇后均为 60 窗。81 个候选中有一篇含 13 窗，顺读也受 12 窗上限约束。</p>
+   ${table(['策略','窗口','字符','命中'],[['按页顺读',80,'27,150','5/5'],['关闭提前停止',80,'27,150','5/5'],['关闭结果优先',73,'25,083','5/5'],['动态选读',68,'23,406','5/5']])}
+   <p>40 篇读完候选，4 篇在问题有明确依据时停止，其中 2 篇只有 1 窗。两种机制相互影响，节省量不能相加。</p></details>
+   <div class="v-head"><h3>第三步换一段，结论就会变</h3><span class="v-small">幽默翻译　/　固定三窗　·　表 16</span></div>
+   <div class="x-pills v-variants">${variants.map((r,i)=>btn('variant',i,r[0],i===st.variant)).join('')}</div>
+   <div class="v-route" aria-live="polite">${[['01','第 2 页 · 并列引用',2],['02',st.variant===1?'第 7 页 · 用途待核':'第 7 页 · 确认基线',7],[end,end==='08'?'第 8 页 · 实验比较句':'第 8 页 · 表格片段',8]].map(([v,a,p])=>`<div><b>${v}</b>${cite(evidence+p,a)}</div>`).join('')}</div>
+   <div class="v-columns v-logs"><div><b>选读日志</b><p>${log}</p></div><div><b>报告首段</b><p>${conclusion}</p></div></div>
+   <p>${why} 链接指向未修改的论文。这里重放的是固定候选上的措辞实验。</p>
+   <div class="v-band"><strong>同样读 59 窗</strong><div>42 篇读到的证据完全一致。Su 等的结果句从第 7 步提前到第 3 步，但在 Vatsal 等的综述里，动态选读先找到第 14 页的合引，漏掉了第 9 页的关键词、主题与示例提取步骤。这项遗漏没有反映在 5 处参照的命中数中。</div></div>
+   <div class="v-quick">${to('impact/report','回查 5 处参照')}${to('impact/trace','跨论文追溯')}${to('impact/case','方法复用与比较方向')}</div></div>`
+ }
+ return {view,refresh};
+})();
+
+/* Course report §8, appendices H–L. Inputs are archived passages, not live model calls. */
+const CompTra=(()=>{
+ const claims=[
+  ['F01','资源复用','作者沿用 MAPS 的关键词表，并从 FLORES-200 找到原有触发句。'],
+  ['F01','多语适配','作者用 NLLB-200-distilled-600M 翻译关键词表，并选取其他语言的等价触发句。'],
+  ['F02','性能比较','作者报告 CompTra 优于 MAPS。比较句的主语是 CompTra，MAPS 在比较对象之列。']
+ ];
+ // Table 22. Keep the source order and calculate both differences in integer hundredths.
+ const scores=[
+  ['阿姆哈拉语',1428,1195,3563,4132],['缅甸语',416,364,6094,6084],
+  ['斐济语',1915,1494,2037,2239],['高棉语',537,475,6147,6422],
+  ['老挝语',1441,1054,3769,4717],['萨摩亚语',1189,889,2312,2495],
+  ['僧伽罗语',341,328,6814,6863],['聪加语',1877,1538,2330,2477],
+  ['土库曼语',903,514,2444,2540],['维吾尔语',620,430,5188,5832]
+ ];
+ const num=v=>(v/100).toFixed(2);
+ const delta=v=>(v<0?'−':'+')+num(Math.abs(v));
+ const ref=(key,page)=>D.anchors[key][6].split('#')[0]+'#page='+page;
+ function cite(key,page,text){
+  return `<a href="${E(ref(key,page))}" class="x-cite" target="_blank" rel="noopener noreferrer">${text} ↗</a>`;
+ }
+ function quote(key,on){
+  const desc=key==='F01'?'第 29 页 · 附录 C.5':'第 5 页 · 4.1.3 节';
+  return `<details class="ct-source"><summary>${key} 原文与出处</summary>
+    <p>${E(D.titles[D.anchors[key][0]])}</p>
+    ${on?`<blockquote lang="en">${E(D.quotes[key].trim())}</blockquote>`:'<p>这段原文已撤回，重新勾选即可恢复。</p>'}
+    <div class="x-cites">${cite(key,D.anchors[key][7][0],desc)}
+     ${key==='F02'?cite(key,6,'第 6 页图 4')+cite(key,20,'第 20 页表 16'):''}
+     <a class="x-cite" href="#graph/${key}">图谱中的 ${key} ↗</a></div>
+   </details>`;
+ }
+ function chart(keep){
+  return `<div class="ct-map" aria-hidden="true">
+   <svg width="100%" height="100%" viewBox="0 0 400 210" preserveAspectRatio="none">
+    ${['M90 77 C188 77 200 39 271 39','M90 77 C185 77 197 105 271 105','M90 171 C166 171 205 171 271 171'].map((d,i)=>`<path class="${keep(claims[i][0])?'ct-line':'ct-fade'}" pathLength="100" d="${d}"/>`).join('')}
+   </svg>
+   ${['F01','F02'].map(k=>`<div class="ct-point ct-${k} ${keep(k)?'':'ct-off'}">${k}<i></i></div>`).join('')}
+   ${claims.map(([k,title],i)=>`<div class="ct-point ct-target ct-p${i} ${keep(k)?'':'ct-off'}"><i></i>${title}</div>`).join('')}
+  </div>`;
+ }
+ function comparison(){
+  const rows=scores.map(([lang,a,b,c,d])=>`<tr><th scope="row">${lang}</th><td>${num(a)}</td><td>${num(b)}</td><td><b>${delta(a-b)}</b></td><td>${num(c)}</td><td>${num(d)}</td><td><b class="${d<c?'ct-negative':''}">${delta(d-c)}</b></td></tr>`).join('');
+  return `<section class="ct-comparison">
+   <div class="x-eyebrow">FLORES-200　 /　 英语译往十种语言</div>
+   <div class="x-between"><h3>CompTra 的 MetricX 在十个方向上都更低</h3>${cite('F02',20,'第 20 页表 16')}</div>
+   <p>以英语译斐济语为例，MAPS 为 19.15，CompTra 为 14.94，相差 4.21 分。XCOMET 有九个方向与 MetricX 排序一致，只有缅甸语方向的 MAPS 高出 0.10 分。</p>
+   <div class="ct-scroll" role="region" aria-label="十个方向的两项指标与分差，可左右滚动" tabindex="0">
+    <table><thead><tr><th rowspan="2" scope="col">目标语</th><th colspan="3" scope="colgroup">MetricX · 越低越好</th><th colspan="3" scope="colgroup">XCOMET · 越高越好</th></tr>
+    <tr>${['MAPS','CompTra','分差','MAPS','CompTra','分差'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+   </div>
+   <div class="ct-note">报告表 22　·　MetricX 用 MAPS 减 CompTra，XCOMET 反向计算，正值均表示 CompTra 占优。原文的 0.4 至 3.3 分涵盖多种基线。这里只核对两种方法的分数方向，未逐语种重做显著性检验。</div>
+  </section>`;
+ }
+ function diagnostic(){
+  return `<section class="ct-diagnostic x-spread"><div>
+    <div class="x-eyebrow">C11　/　报告表 21</div>
+    <h3>交换方法名，三票依然全是支持</h3>
+    <p>命题 C11 声称 MAPS 显著优于 CompTra。合读 F01 和 F02 时，三个模型同时支持这句话，也同时支持交换方法名后的相反说法。</p>
+    <div class="ct-note">只给比较句时，DeBERTa 反驳，DistilBERT 暂缓，MobileBERT 支持。按需核查先读 F02，再补读 F01，系统最终暂缓判断。</div>
+   </div><div>
+    <div class="x-eyebrow">固定证据　/　报告表 7</div><h3>规则撤回一次误判，也撤回两次正确判断</h3>
+    <div class="ct-scroll"><table><thead><tr><th>题组</th><th>错误断言</th><th>暂缓</th><th>三分类正确</th></tr></thead>
+    <tbody><tr><th scope="row">机器翻译 · 24 题</th><td>1 → 0</td><td>6 → 7</td><td>23 → 23</td></tr>
+    <tr><th scope="row">SciFact · 266 题</th><td>39 → 39</td><td>152 → 154</td><td>157 → 155</td></tr></tbody></table></div>
+    <p>箭头左侧是三模型表决，右侧是加入规则后的结果。C11 从支持改为暂缓，仍未答对。SciFact 中两条正确断言因证据缺少对应数字而被撤回。</p>
+    </div></section>`;
+ }
+ function view(st){
+  const keep=k=>!st.off.has(k),n=claims.filter(([k])=>keep(k)).length;
+  const title=['两段都撤回，三项判断均待核','只剩比较段，能确认实验胜负','只剩适配段，能确认用法和改造','两段原文，分别支撑三项判断'][n];
+  out=[['引用关系','依据','核查项','是否保留','判断状态','结论','原文地址'],...claims.map(([k,t,desc])=>['E16',k,t,keep(k)?'是':'否',keep(k)?'有依据':'待核',keep(k)?desc:'',ref(k,D.anchors[k][7][0])])];
+  return `<div class="ct-wrap">
+   <div class="x-spread">
+    <div><div class="x-eyebrow">CompTra 核查　/　E16</div>
+     ${chart(keep)}
+     <div class="x-controls"><h3>保留哪些原文？</h3><div>
+      ${[['F01','多语适配 · 第 29 页'],['F02','性能比较 · 第 5–6 页']].map(([k,text])=>`<label class="x-switch"><input type="checkbox" data-keys="${k}" ${keep(k)?'checked':''}><span>${k}　${text}</span></label>`).join('')}
+     </div></div>
+     <div class="ct-note">取消勾选只影响本轮判断。待核表示现有片段不足以支持这条主张。</div>
+     ${quote('F01',keep('F01'))}${quote('F02',keep('F02'))}
+    </div>
+    <article class="x-reader" aria-live="polite">
+     <div class="x-eyebrow">当前有依据　${n} / 3</div>
+     <h2>${title}</h2>
+     <p>CompTra 团队如何复用 MAPS？两种方法在实验中谁表现更好？这两个问题要在同一篇论文的不同位置找答案。</p>
+     ${claims.map(([k,t,desc])=>`<div class="x-excerpt ct-result"><div><b>${t}</b><span class="${keep(k)?'':'ct-muted'}">${k}　${keep(k)?'有依据':'待核'}</span></div><p>${keep(k)?desc:k+' 已撤回，现有材料无法单独回答这个问题。'}</p></div>`).join('')}
+    </article>
+   </div>
+   ${keep('F02')?comparison():''}
+   <div class="ct-note ct-history">以下是固定存档的误判分析。上方勾选只决定当前可用证据，不会重跑模型或改变实验数据。</div>
+   ${diagnostic()}
+   <div class="x-tail"><span>等预算对照中，路径 B 在 E16 只命中 F02，遗漏了 F01。</span><a class="x-to" href="#compare/reversal">复现路径对照 ↗</a></div>
+   </div>`;
+ }
+ return {view};
+})();
+
 /* Fixed-source inspection. Every source and decision is defined by the audited team slice. */
 const Impact=(()=>{
  const {pool,anchors,sources,rules,changed,metrics,split,stages,queue,ref}=D.team;
- const pages={cases:'谁在用 MAPS',trace:'贡献归属',pool:'检索扩展',review:'复查记录',eval:'外部评测'};
+ const pages={cases:'谁在用 MAPS',trace:'贡献归属',report:'研究总览',read:'动态选读',eval:'外部评测'};
  const overview=[
   'NovelTrans 在句子级方法中列举 MAPS','肯定 MAPS 并扩展到文档级翻译','改造可能损害长距离依赖',
   '重排序实验使用了 MAPS 产生的候选译文','2021 年 CCF 会士刘挺参与了这项研究',
@@ -2957,7 +3378,7 @@ const Impact=(()=>{
   '阿拉伯语金融翻译论文中的多篇合引','低资源翻译讨论以综述交代背景','近名文献实际指向 2018 年综述',
   'Dixit 等把混合微调归给 2020 年综述','综述将该方法指向更早的文献 [20]','2017 年论文已提出混合微调'
  ];
- const clean=()=>({off:new Set(),budget:3,step:2,metric:'f1',second:true,filter:'all',q:''});
+ const clean=()=>({off:new Set(),budget:3,cap:12,pair:false,variant:0,step:2,metric:'f1',second:true,filter:'all',q:''});
  let st=clean(),tab='cases',branch='L';
  const chip=(action,value,label,on)=>`<button data-act="${action}" data-value="${value}" aria-pressed="${on}">${label}</button>`;
  const link=(k,label)=>{
@@ -2979,8 +3400,23 @@ const Impact=(()=>{
  const star=(k,x,y,title,cap,current,dim,action='node')=>`<button class="x-star${dim?' x-dim':''}" style="left:${x}%;top:${y}%" data-act="${action}" data-value="${k}" aria-pressed="${current}"><i></i><b>${title}</b><small>${cap}</small></button>`;
  const to=(href,text)=>`<a class="x-to" href="#${href}">${text} <span>↗</span></a>`;
  const tail=(msg,url,text)=>`<div class="x-tail"><span>${msg}</span>${to(url,text)}</div>`;
+function bonus(l,use,adapt){
+ if(l){
+  if(!use)return '';
+  return `<div class="v-extras"><div class="v-small">重排序实验　 /　原表 7</div><h3>六个翻译方向中有五个，MAPS 得分更高</h3>
+   <p>与 ICL 比较，英译冰岛语的 COMET 分数提高 2.25 分。反过来，冰岛语译英低了 0.41 分。</p>
+   <details class="v-moredata"><summary>查看六个方向的 COMET 分数</summary>
+   ${table(['翻译方向','ICL','MAPS','分差'],[['英译中','76.79','77.24','+0.45'],['中译英','72.67','73.17','+0.50'],['英译爱沙尼亚语','82.10','83.05','+0.95'],['爱沙尼亚语译英','79.98','80.12','+0.14'],['英译冰岛语','73.42','75.67','+2.25'],['冰岛语译英','78.88','78.47','−0.41']])}
+   ${Study.cite('https://aclanthology.org/2024.emnlp-main.289.pdf#page=14','重排序实验原表')}</details></div>`;
+ }
+ if(!adapt)return '';
+ return `<div class="v-extras"><div class="v-small">文档级扩展　 /　原表 2</div><h3>d-MAPS 在三个指标上的表现并不一致</h3>
+  <p>团队分别用口语解释、段落摘要和无附加信息生成三份译文。去掉 ICL 与术语表后，再比较保留和移除 d-MAPS 的中译英分数。</p>
+  ${table(['指标','保留','移除','分差'],[['xCOMET','78.71','78.68','+0.03'],['BLEU','20.60','20.80','−0.20'],['文档级 BLEU','18.63','18.97','−0.34']])}
+  ${Study.cite('https://aclanthology.org/2024.wmt-1.98.pdf#page=3','文档级翻译消融实验')}</div>`;
+}
  function cases(){
-  const l=branch==='L', use=pass(3), who=pass(4), mention=pass(0),adapt=pass(1),limit=pass(2);
+  const l=branch==='L', use=pass(3), who=['L1','H1','H2','C1','F1'].every(active), mention=pass(0),adapt=pass(1),limit=pass(2);
   const notes=l?[
     ['L9 L2 L3','实验设置与书目','第 5 页列出 MAPS。第 12 页说明，研究团队把主题词、关键词、相似示例三种策略生成的译文与 ICL 译文一起重排，用质量估计选出最终译文。'],
     ['L1 H1 H2 C1 F1','作者与会士身份','论文中的 Ting Liu 与哈尔滨工业大学教师主页上的英文名、单位相符，中文主页和中国计算机学会会士名单第 145 项提供了交叉核对。']
@@ -2989,12 +3425,13 @@ const Impact=(()=>{
     ['N2 N3','评价与实现','第 2 页单独肯定 MAPS 对语篇理解的帮助。作者为网络小说翻译设计了 d-MAPS，引入俗语解释和片段摘要。'],
     ['N4','作者说明的局限','第 4 页指出，改成文档级翻译可能打断长距离依赖，仍需进一步研究。']
    ];
-  const title=l?(who?'刘挺参与的团队如何用 MAPS 选译文':use?'实验使用了 MAPS，暂不标注个人身份':'证据不足，暂不认定实际使用'):
+  const title=l?(who&&use?'刘挺参与的团队如何用 MAPS 选译文':use?'实验使用了 MAPS，暂不标注会士身份':who?'已核实会士身份，团队采用仍待核':'证据不足，暂不认定实际使用'):
     (adapt?'澳门大学与 DeepTranx 把 MAPS 扩展到文档级':mention?'可确认提及，暂不确认扩展':'缺少书目对应，暂停归因');
-  const summary=l?(who?'刘挺于 2021 年当选 CCF 会士。他与合作者把 MAPS 生成的译文纳入重排序实验。论文记录了团队的做法，无法据此推断他个人的评价。':use?'实验记录仍然成立。身份材料不足，保留团队层面的结论。':'先把方法描述、候选选择和参考文献对应起来，再判断实验用途。'):
+  const summary=l?(who&&use?'刘挺于 2021 年当选 CCF 会士。他参与的研究团队把 MAPS 产生的候选译文纳入重排序实验。署名可以核实身份，实际采用由实验段落确认。':use?'实验记录仍然成立。会士名单缺失，保留团队层面的采用判断。':who?'会士名单和署名依然对应，但缺少实验操作依据，不能从身份推断使用方式。':'先把方法描述、候选选择和参考文献对应起来，再判断实验用途。'):
     ((adapt?'NovelTrans 将句子级策略改造成了 d-MAPS。':mention?'单凭列举多种方法，无法判断作者如何评价 MAPS。':'请先核对正文与参考文献。')+(limit?'作者还指出，改造可能影响长距离依赖。':'当前材料无法判断文中如何讨论局限。'));
   const subset=l?[3,4]:[0,1,2];
   out=[['检查项','所需证据','已移除','是否成立','当前判断'],...subset.map(i=>[overview[i],rules[i].join(' '),rules[i].filter(k=>!active(k)).join(' '),pass(i)?'是':'待补证',title])];
+  if(l)out.push(['会士身份单独核验','L1 H1 H2 C1 F1',['L1','H1','H2','C1','F1'].filter(k=>!active(k)).join(' '),who?'是':'待补证',who?'会士身份已核实':'会士身份待核']);
   return `<div class="x-spread"><div>
    <div class="x-cosmos"><div class="x-kicker">MAPS　/　定向补查</div>
    ${sky(path('M124 132 Q249 80 489 72',0,l)+path('M124 132 Q277 186 489 187',2,!l))}
@@ -3003,14 +3440,15 @@ const Impact=(()=>{
    ${star('N',76,70,'澳门大学','方法扩展',!l,!adapt,'case')}
    </div>
    <div class="x-legend">点选右侧团队查看依据，点 MAPS 回到核心图谱。</div>
-   <div class="x-controls"><h3>如果缺一组证据呢？</h3><div>${notes.map(([ids,t])=>switchLine(ids,t)).join('')}</div></div>
+   <div class="x-controls"><h3>保留哪些证据？</h3><div>${l?switchLine('L3','L3　实验操作说明')+switchLine('F1','F1　会士名单'):notes.map(([ids,t])=>switchLine(ids,t)).join('')}</div></div>
+   ${l?`<div class="v-stat">会士身份　${who?'已核实':'待核'}　 /　团队采用　${use?'已确认':'待核'}</div>`:''}
    </div>
    <article class="x-reader">
    <div class="x-eyebrow">${l?'EMNLP 2024　 /　实验使用':'WMT 2024　 /　方法扩展'}</div>
    <div aria-live="polite"><h2>${title}</h2><p class="x-lede">${summary}</p></div>
    <div class="x-title">${E(sources[branch][0])}</div>
-   ${notes.map(([ids,t,desc])=>`<div class="x-excerpt"><b>${t}</b>${ids.split(' ').every(active)?`<p>${desc}</p>${cites(ids.split(' '))}`:'<p>已移除此组材料，本次判断不使用。</p>'}</div>`).join('')}${stamp(branch)}
-   </article></div>${tail('两项定向补查与 40 个待核标题分开统计。论文链接按 PDF 页码定位，正文为概述。','impact/trace','追查混合微调的归属')}`;
+   ${notes.map(([ids,t,desc])=>`<div class="x-excerpt"><b>${t}</b>${ids.split(' ').every(active)?`<p>${desc}</p>${cites(ids.split(' '))}`:l?`<p>${ids.includes('L3')?'缺少重排序操作说明，单凭方法名和书目不能确认采用。':'论文署名与教师主页仍可对应，会士身份暂缓确认。'}</p>${cites(ids.split(' ').filter(active))}`:'<p>已移除此组材料，本次判断不使用。</p>'}</div>`).join('')}${stamp(branch)}
+   </article></div>${bonus(l,use,adapt)}<div class="v-quick">${Study.to('impact/industry','Google 如何复现 MAPS')}${Study.to('impact/case','CompTra 核查')}${Study.to('impact/report','主运行中的四位学者')}</div>${tail('两项定向补查都与 MAPS 正式版同年发表，单独列示，未计入 27 篇新增样本。','impact/trace','追查混合微调的归属')}`;
  }
  const steps=[
   ['D','后续论文','Dixit 等 · v1','“提出”指向的却是一篇综述','D1 D9'],
@@ -3062,21 +3500,21 @@ const Impact=(()=>{
     <div class="x-title">${E(sources[key][0])}</div>
     ${ids.split(' ').map(id=>`<div class="x-excerpt">${active(id)?link(id,evidence[id][0]):E(evidence[id][0])}<p>${active(id)?evidence[id][1]:'此证据已移除，不参与判断。'}</p></div>`).join('')}${stamp(key)}
    </article>
-  </div>${tail('按指定文献与存档规则在浏览器内重新判断。页面不会发起检索或调用模型。','impact/review','查看来源变化对结论的影响')}`;
+  </div>${tail('附录 M · 表 26。这里按论文计数，篇内动态选读则按窗口计数。','impact/read','对比单窗口与主运行')}`;
  }
  function list(){
   const rows=pool.map((r,i)=>[...r,i]).filter(([target,title,year,url,page,digest])=>
    (st.filter==='all'||st.filter===target)&&[title,id(target),year,digest,url].join(' ').toLowerCase().includes(st.q.toLowerCase().trim()));
-  out=[['状态','代表作','施引论文','年份','来源','书目物理页','存档 SHA256'],...rows.map(([t,title,y,u,p,h])=>['待核',id(t),title,y,u,p,h])];
+  out=[['状态','代表作','施引论文','年份','来源','书目物理页','存档 SHA256'],...rows.map(([t,title,y,u,p,h])=>['去重书目',id(t),title,y,u,p,h])];
   $('#export').disabled=!rows.length;
-  return `<div class="x-count" aria-live="polite">${rows.length} / 40 个待核标题</div>${rows.map(([target,title,year,url,page,digest,i])=>
+  return `<div class="x-count" aria-live="polite">${rows.length} / 40 个去重标题</div>${rows.map(([target,title,year,url,page,digest,i])=>
    `<div class="x-record" id="cand${i}"><span>${year}　·　${id(target)}</span><div><b>${E(title)}</b><details class="x-stamp"><summary>存档 SHA256</summary><code>${digest}</code></details></div><a class="x-cite" target="_blank" rel="noreferrer noopener" href="${E(url)}#page=${page}">书目 p. ${page} ↗</a></div>`).join('')||'<p>没有符合条件的标题。试试缩短关键词或恢复默认。</p>'}`;
  }
  function poolView(){
-  return `<div class="x-funnel">${stages.map((n,i)=>`<div><strong>${n}</strong><b>${['检索候选','解析 PDF','正文与书目命中','去重后待核'][i]}</b><i style="--w:${n*100/stages[0]}%"></i><small>${['98 条无可用链接，3 条年份不符','4 份仅书目命中，4 份未建立对应','剔除与原样本重合的 4 个标题','MAPS 36 个，综述 4 个'][i]}</small></div>`).join('')}</div>
-  <p class="x-lede">52 份 PDF 共定位到 81 个文本窗口，其中 68 个进入判读。下列标题还需要逐条核查语境与版本，未计入核心样本的 23 条引用关系。</p>
+  return `<div class="x-funnel">${[153,52,44,27].map((n,i)=>`<div><strong>${n}</strong><b>${['检索候选','解析 PDF','正文与书目命中','新增分析样本'][i]}</b><i style="--w:${n*100/stages[0]}%"></i><small>${['98 条无可用链接，3 条年份不符','4 份仅书目命中，4 份未建立对应','6 篇引综述，38 篇引 MAPS','4 篇引综述，23 篇引 MAPS'][i]}</small></div>`).join('')}</div>
+  <p class="x-lede">44 篇论文与历史样本去重后留下 40 篇。再排除 12 篇同年论文和 1 篇同名署名风险记录，剩下 27 篇。以下保留去重阶段的 40 条书目，供核对版本。</p>
   <div class="x-between"><div class="x-pills">${[['all','全部'],['W4392616472','MAPS'],['W3049491733','领域适配综述']].map(([k,t])=>chip('filter',k,t,st.filter===k)).join('')}</div>
-   <input type="search" id="x-query" aria-label="检索待核标题" value="${E(st.q)}" placeholder="检索题名、年份或 SHA256"></div>
+   <input type="search" id="x-query" aria-label="检索去重标题" value="${E(st.q)}" placeholder="检索题名、年份或 SHA256"></div>
   <div id="x-list">${list()}</div>${tail('原文按存档页码定位。外部文件可能更新，复用时应核对指纹。','evidence','打开原证据索引')}`;
  }
  const pct=x=>(x*100).toFixed(1);
@@ -3087,7 +3525,7 @@ const Impact=(()=>{
   out=[['快照','检查项','所需证据','状态','变化来源'],...rules.map((group,i)=>[st.second?'第二次':'首次',overview[i],group.join(' '),labels[+!flags[i]],group.filter(unavailable).join(' ')])];
   return `<div class="x-between"><h2>来源版本变化会影响哪些判断？</h2><div class="x-pills">${chip('snapshot','old','首次存档',!st.second)}${chip('snapshot','new','第二次复查',st.second)}</div></div>
    <div class="x-status"><div><strong>${st.second?13:15} / 15</strong>来源指纹一致</div><div><strong>${flags.filter(Boolean).length} / 13</strong>判断条件满足</div>
-   <p aria-live="polite">${st.second?'阿拉伯语金融翻译论文和 Colin Cherry 个人主页的文件指纹发生变化。依赖它们的两项判断暂停，待核对新版本。三篇论文的归属追溯不受影响。':'首次存档的 15 个来源均与预期指纹一致，36 处摘录中有足够材料支持 13 项判断。'}<br>两次结果均来自团队复查回执。指纹变化本身无法说明论文结论有误。</p></div>
+   <p aria-live="polite">${st.second?'阿拉伯语金融翻译论文和 Colin Cherry 个人主页的文件指纹发生变化。依赖它们的两项判断暂停，待核对新版本。三篇论文的归属追溯不受影响。':'首次存档的 15 个来源均与预期指纹一致，36 处摘录中有足够材料支持 13 项判断。'}<br>这是早期来源复查的回执。个人主页版本变化影响身份核对，Google 复现 MAPS 的依据来自论文第 7 页。${Study.to('impact/industry','核对实现段')}</p></div>
    <div class="x-review">${rules.map((group,i)=>`<div class="x-rule${flags[i]?'':' x-hold'}"><small>${flags[i]?'可保留':'暂缓判断'}</small><b>${overview[i]}</b>${cites(group)}</div>`).join('')}</div>
    ${tail('检查项按各自所需的摘录独立判定。链接打开原始来源，页面显示的仍是存档状态。','impact/trace','切换到归属推演')}`;
  }
@@ -3110,15 +3548,16 @@ const Impact=(()=>{
    <details class="x-queue"><summary>方法分数如何影响阅读顺序　·　15 条线索中 10 条优先</summary><p>下表是团队定向补查的摘录。分数只决定先查哪条，作出判断还要核对语境、作者和书目。这里的线索不属于 SciCite 测试集。</p>
    ${queue.map(([k,p])=>`<div>${link(k)}<span>${E(sources[k[0]][0])}</span><b>${p.toFixed(3)}　${p>=split.threshold?'优先':'常规'}</b></div>`).join('')}</details>
    <section class="x-counter"><div><div class="x-eyebrow">原实验　 /　1 组反例 · 534 对等成本路径</div><h2>多找到一段，为什么少找全一条关系？</h2>
-   <p>同样读取 47 个窗口、占用 46 个工具槽，换个顺序就会漏掉另一段关键引文。在主样本中只出现 1 次反转，去掉 E06 所在论文后就消失，不能据此推断反转很常见。</p>${to('compare/reversal','复现这组路径对照')}</div>
+   <p>534 组等预算配对中，12 组命中数相同、完整覆盖率不同。唯一一次反转出现在每条关系限读 3 窗、阈值 60% 时。两路各读 47 窗、占用 46 个工具槽。剔除 D29 后反转消失，仍有 7 组同命中数、不同覆盖率。</p>${to('compare/reversal','复现这组路径对照')}</div>
    <div class="x-pairs"><div><span>检索顺序</span><span>位置命中</span><span>多处关系齐全</span></div><div><span>链接优先 · 交替</span><b>25 / 31</b><b>3 / 6</b></div><div><span>作者优先 · 顺排</span><b>26 / 31</b><b>2 / 6</b></div></div></section>`;
  }
- const views={cases,trace,review,pool:poolView,eval:evaluation};
+ const views={cases,trace,review,pool:poolView,eval:evaluation,report:Study.report,case:()=>CompTra.view(st),industry:()=>Study.industry(st),read:()=>Reading.view(st)};
  function draw(){
   $('#export').disabled=false;
   $('#x-body').innerHTML=views[tab]();
   for(const el of $$('#x-body .x-star.x-dim[data-act=node]'))el.disabled=true;
   const q=$('#x-query');if(q)q.oninput=()=>{st.q=q.value;$('#x-list').innerHTML=list()};
+  const range=$('#v-limit');if(range)range.oninput=()=>{st.cap=+range.value;st.pair=false;Reading.refresh(st)};
  }
  function reset(){st=clean();draw()}
  function render(){
@@ -3129,7 +3568,13 @@ const Impact=(()=>{
   if(tab==='pool'&&pool[Number(focus)])st.q=pool[Number(focus)][1];
   if(tab==='trace'&&[0,1,2].includes(Number(focus)))st.step=Number(focus);
   const el=$('#page');
-  el.innerHTML=`<div class="x-trails"><div class="x-tabs" aria-label="实证专题">${Object.entries(pages).map(([k,title],i)=>`<a href="#impact/${k}" ${k===tab?'aria-current="page"':''}><small>0${i+1}</small>${title}</a>`).join('')}</div><div id="x-body"></div></div>`;
+ const extra={case:'CompTra 核查',industry:'产业与开源',pool:'检索清单',review:'复查记录'};
+ const showMore=Object.hasOwn(extra,tab);
+ const tabLink=([k,t],i)=>`<a href="#impact/${k}" ${k===tab?'aria-current="page"':''}>${i===undefined?'':`<small>0${i+1}</small>`}${t}</a>`;
+ el.innerHTML=`<div class="x-trails"><div class="x-tabs" aria-label="实证专题">${Object.entries(pages).map(tabLink).join('')}<a href="#impact/case" role="button" class="v-fold" aria-expanded="${showMore}" aria-controls="v-more" ${showMore?'aria-current="true"':''}>更多核查 ${showMore?'−':'＋'}</a></div><div class="v-index" id="v-more" ${showMore?'':'hidden'}>${Object.entries(extra).map(r=>tabLink(r)).join('')}</div><div id="x-body"></div></div>`;
+ const fold=$('.v-fold');
+ fold.onclick=e=>{e.preventDefault();const box=$('#v-more');box.hidden=!box.hidden;fold.setAttribute('aria-expanded',String(!box.hidden));fold.textContent='更多核查 '+(box.hidden?'＋':'−')};
+ fold.onkeydown=e=>{if(e.key===' '){e.preventDefault();fold.click()}};
   draw();
   const root=$('#x-body');
   function redraw(target){
@@ -3147,6 +3592,9 @@ const Impact=(()=>{
   root.onclick=e=>{
    const el=e.target.closest('[data-act]');if(!el)return;
    const {act,value:v}=el.dataset;
+    if(act==='cap'){st.cap=+v;st.pair=false;if($('#v-limit')){Reading.refresh(st);return}}
+    if(act==='match'){st.cap=12;st.pair=true}
+    if(act==='variant')st.variant=+v;
    if(act==='hub'){location.hash='graph/maps';return}
    if(act==='case'){branch=v;history.replaceState(null,'','#impact/cases/'+v)}
    if(act==='node')st.step=Number(v);
@@ -3159,24 +3607,24 @@ const Impact=(()=>{
  }
  function bridge(screen){
   const a=$('#impactLink'),links={
-   graph:['cases','MAPS 实证'],compare:['eval','外部评测'],evidence:['pool','待核标题'],select:['cases','方法复用'],stability:['trace','归属追溯']
+   graph:['cases','MAPS 实证'],compare:['eval','外部评测'],evidence:['pool','检索清单'],select:['cases','方法复用'],stability:['read','动态选读']
   };
   a.hidden=!links[screen];
   if(links[screen]){a.href='#impact/'+links[screen][0];a.textContent=links[screen][1]+' ↗'}
-  if(screen==='files')$('#page').insertAdjacentHTML('afterbegin',`<div class="x-library"><b>V10　实证增补</b>${to('impact/cases','团队案例')}${to('impact/trace','归属推演')}${to('impact/eval','SciCite 结果')}${to('impact/review','复查回执')}</div><p class="x-base">以下论文、报告与附件保留原实验版本。新增实验数据可在实证追踪页导出。</p>`);
+  if(screen==='files')$('#page').insertAdjacentHTML('afterbegin',Study.summary()+`<div class="x-library"><b>课程报告　实证专题</b>${to('impact/cases','团队案例')}${to('impact/trace','贡献归属')}${to('impact/industry','产业与开源')}${to('impact/eval','SciCite 结果')}${to('impact/review','复查回执')}</div><p class="x-base">历史研究存档　/　以下论文、完整实验报告与附件沿用原版。新报告的主运行结果、选读实验与实证表格可在上方专题中浏览和导出。</p>`);
  }
  function search(q){
-  const picks=[['cases/L','刘挺 · 哈工大 · CCF 会士团队怎样使用 MAPS','L'],['cases/N','澳门大学与 DeepTranx · NovelTrans 和 d-MAPS','N'],
-   ['trace','混合微调 · 从 2020 综述追至 2017 年论文','DSP'],['eval','SciCite · 方法引用识别 F1 63.6% → 80.2%',''],['pool','检索扩展 · 40 个待核标题',''],['review','15 个来源的版本复查与 13 项判断','GAJKBFHCQT']];
+  const picks=[['case','CompTra 核查 · F01 / F02 资源复用、多语适配、性能比较 · C11 SciFact 规则误判',''],['industry','Google Gemini 1.5 Pro 复现 MAPS · 产业与开源 Hugging Face 33 个仓库','G'],['report','课程报告 · 153 条线索，44 篇定位，27 篇新增 · Sagot / Martins / Ghanem / Witbrock',''],['read','动态选读 · 59 窗 / 68 窗，Su 幽默翻译 HDM 基线与结果 · Vatsal · 表 11',''],['cases/L','刘挺 · 哈工大 · CCF 会士团队怎样使用 MAPS','L'],['cases/N','澳门大学与 DeepTranx · NovelTrans 和 d-MAPS','N'],
+   ['trace','混合微调 · 从 2020 综述追至 2017 年论文','DSP'],['eval','SciCite · 方法引用识别 F1 63.6% → 80.2%',''],['pool','检索清单 · 40 个去重标题',''],['review','15 个来源的版本复查与 13 项判断','GAJKBFHCQT']];
   const add=(dest,title,label)=>`<button data-go="impact/${dest}"><small>${label}</small>${E(title)}</button>`;
-  return picks.filter(([k,title,prefix])=>!q?k==='trace':[title,...Array.from(prefix).map(k=>sources[k].join(' ')),...Object.keys(anchors).filter(id=>prefix.includes(id[0]))].join(' ').toLowerCase().includes(q)).map(([k,t])=>add(k,t,'实证追踪')).join('')+
+  return picks.filter(([k,title,prefix])=>!q?['trace','report','case'].includes(k):[title,...Array.from(prefix).map(k=>sources[k].join(' ')),...Object.keys(anchors).filter(id=>prefix.includes(id[0]))].join(' ').toLowerCase().includes(q)).map(([k,t])=>add(k,t,'实证追踪')).join('')+
    (q?pool.map(([t,title,y,url,p,h],i)=>[title,y,url,h].join(' ').toLowerCase().includes(q)?add('pool/'+i,title,'待核标题 · '+id(t)):'').join(''):'');
  }
  return {render,reset,bridge,search};
 })();
 
 let pinRow='';
-const pages={home:['首页',''],impact:['实证追踪','Evidence trails'],graph:['知识图谱','Citation network'],compare:['路径对照','Retrieval'],evidence:['证据索引','Evidence'],select:['代表作研究','Publications'],stability:['决策分析','Sensitivity'],files:['成果库','Library']};
+const pages={home:['首页',''],impact:['实证追踪','Evidence trails'],graph:['知识图谱','历史样本 · 22 篇 / 31 处引文'],compare:['路径对照','Retrieval'],evidence:['证据索引','Evidence'],select:['代表作研究','Publications'],stability:['决策分析','Sensitivity'],files:['成果库','Library']};
 const nav=$('#nav'),menu=$('#menu'),quick=$('#quick'),motion=$('#motion');
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 nav.innerHTML=Object.entries(pages).map(([n,[label]])=>'<a href="#'+n+'">'+label+'</a>').join('');
@@ -3213,7 +3661,7 @@ function render(focus){
 }
 $('#page').addEventListener('click',e=>{const el=e.target.closest('[data-p]');if(el)show(el.dataset.p)});
 $('#reset').onclick=()=>{if(section==='graph'){resetAtlas();return}if(section==='impact'){Impact.reset();return}s=defaults();metric='hits';resetPlots();render()};
-$('#coreOnly').onclick=()=>{s.tier='core';s.year='';s.version='all';s.term=''};
+
 function navigate(){
  if(scene.playing())scene.finish();
  const [name,arg]=location.hash.slice(1).split('/');
