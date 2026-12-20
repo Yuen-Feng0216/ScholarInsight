@@ -2,8 +2,9 @@
 <html lang="zh-CN"><head>
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta name="version" content="ScholarInsight V11">
+<meta name="library" content="course-report-v11">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;media-src 'self';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' data:;media-src 'self';base-uri 'none';form-action 'none'">
 <title>ScholarInsight · 学者洞察</title>
 <script>
 if(/^#?(home)?$/.test(location.hash)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -1186,6 +1187,105 @@ body:not([data-screen=graph]) #inset .actions #export.solid:hover{color:#00635f!
 
 
 .v-comp{display:inline-block;margin:10px 0 0;font-size:14px;color:#087281;text-decoration:underline;text-underline-offset:4px}#info a.v-comp{color:#08637d}
+
+/* Updated works and anonymous course paper. */
+.ll-now{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(30px,5.5vw,94px);padding:5px 0 clamp(29px,3.4vw,55px);border-bottom:var(--rule)}
+.ll-copy,.ll-book{min-width:0}
+.ll-eyebrow,.ll-buttons,.ll-get,.ll-jumps,.ll-jumps button,.ll-select,.ll-title,.ll-tools{display:flex;align-items:center}
+.ll-eyebrow{color:#006e7e;font:600 14px/1.6 'Microsoft YaHei',sans-serif;gap:12px;flex-wrap:wrap}
+.ll-eyebrow i{display:block;height:12px;width:1px;background:#9caeca}
+.ll-eyebrow span{font-family:'Segoe UI',sans-serif;font-size:14px;color:#42668e;font-weight:500}
+#inset .ll-copy h2{line-height:1.32;font:600 clamp(27px,2.55vw,46px)/1.42 'Microsoft YaHei',sans-serif;margin:18px 0 0;letter-spacing:.025em;-webkit-text-fill-color:currentColor;background:none;color:#14375c}
+.ll-copy h2 em{background:linear-gradient(100deg,#1956b7,#007d83);background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:normal}
+.ll-copy p{font:clamp(17px,1.34vw,22px)/1.77 STKaiti,KaiTi,'Microsoft YaHei',serif;color:#294d71;margin:16px 0 25px}
+.ll-buttons{gap:25px;flex-wrap:wrap}
+.ll-buttons a:first-child{display:inline-flex;align-items:center;gap:15px;color:white;background:linear-gradient(114deg,#1558b9,#007e8d);font-weight:550;padding:11px 19px;border-radius:4px;transition:box-shadow .25s;font-size:16px;line-height:1.55}
+.ll-buttons a:first-child:hover{box-shadow:0 6px 18px #007b952b}
+.ll-buttons span{font:21px 'Segoe UI',sans-serif}
+.ll-get{gap:7px;color:#075c94;font-size:15px;font-weight:550}
+.ll-get:hover,.ll-file>a:hover,.ll-file>div a:hover,.ll-related a:hover{text-decoration:underline;text-underline-offset:4px}
+.ll-jumps{flex-wrap:wrap;gap:5px 18px;margin-top:30px;padding-top:15px;border-top:var(--rule);font-size:14px}
+.ll-jumps>span{color:#496781;flex:0 0 100%;font-size:13px}
+.ll-jumps button{background:none;border:0;box-shadow:none;gap:5px;font-size:14px;line-height:1.6;color:#18416c;padding:3px 0;white-space:nowrap;border-radius:0}
+.ll-jumps button small{font:12px 'Segoe UI',sans-serif;align-self:flex-start;line-height:1.45;color:#267a8d}
+.ll-jumps button[aria-pressed=true],.ll-jumps button:hover{color:#006579;box-shadow:inset 0 -2px #04afac}
+.ll-stage{display:flex;align-items:center;justify-content:space-evenly;position:relative;isolation:isolate;min-height:290px;padding:clamp(23px,2vw,36px) 0;overflow:hidden;border-radius:16px 3px;background:radial-gradient(ellipse at 15% 83%,#0356ac 0,transparent 56%),radial-gradient(ellipse at 98% 25%,#00808d 0,transparent 58%),linear-gradient(118deg,#071a45,#103b6f 63%,#005368);box-shadow:0 15px 25px #0c447517}
+.ll-stage:before,.ll-stage:after{position:absolute;content:"";width:132%;height:76%;border-radius:50%;transform:rotate(-17deg);box-shadow:0 0 0 9px #3eceff10,0 0 0 19px #3eceff12,0 0 0 33px #3eceff12,0 0 0 56px #3eceff12;z-index:-1;border:1px solid #76e8ff48;pointer-events:none}
+.ll-stage:after{width:95%;height:120%;transform:rotate(32deg);border-color:#76e8ff20}
+.ll-stage button,.ll-tools button,.ll-stage button:hover,.ll-tools button:hover{border:none;background:transparent;padding:0;color:white;box-shadow:none}
+#ll-expand{display:block;position:relative;isolation:isolate;width:min(54%,clamp(206px,17vw,316px));height:auto;border-radius:1px;overflow:visible;background:white;box-shadow:0 12px 35px #020e3c66}
+#ll-expand:after,#ll-expand:before{content:"";position:absolute;inset:1px;z-index:-1;transform:rotate(-5deg);transform-origin:50% 57%;background:#bad3e8;opacity:.9;transition:transform .35s}
+#ll-expand:after{transform:rotate(-2.5deg);background:#eaf7ff;box-shadow:0 2px 13px #061c4750}
+#ll-expand:hover:after{transform:rotate(-4deg)}
+#ll-expand:hover:before{transform:rotate(-8deg)}
+#ll-expand span{position:absolute;right:0;bottom:0;padding:5px 10px;background:#082853df;color:white;font-size:12px}
+.ll-sheet{display:block;position:relative;transform-origin:left center;width:100%;height:auto;aspect-ratio:786/1112;background:white}
+.ll-stage .ll-prev,.ll-stage .ll-next,.ll-tools button{font:300 32px/1 'Segoe UI',sans-serif;height:42px;width:42px;border-radius:50%;color:#deffff;background:#13295655;transition:background .25s}
+.ll-stage button:not(:disabled):hover,.ll-tools button:hover{background:#c6f8ff38}
+.ll-stage button:disabled,.ll-tools button:disabled{opacity:.36;cursor:default}
+.ll-select{gap:14px;justify-content:space-between;margin-top:13px}
+.ll-select select{background-color:#ffffff70;font-size:14px;padding:9px;min-width:0;width:100%;border-color:#b6ccde;color:#183c62}
+.ll-number{color:#24547d;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+.ll-title{gap:12px 22px;justify-content:space-between;flex-wrap:wrap;margin:26px 0 14px}
+#inset .ll-title h2{margin:0;font-size:clamp(21px,1.8vw,29px);color:#133b63}
+.ll-title span{font-size:14px;line-height:1.45;color:#4a6a85}
+.ll-file{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,18%) 80px;align-items:center;gap:14px;border-top:var(--rule);padding:16px 0}
+.ll-file>div{display:grid;grid-template-columns:36% auto;gap:10px;align-items:baseline}
+.ll-file>div a{font-weight:600;color:#143f71;font-size:16px}
+.ll-file>div span{font-weight:normal;color:#16768f}
+.ll-file>div p{font:16px/1.6 STKaiti,KaiTi,serif;margin:0;color:#395779}
+.ll-file>a:not(.ll-get){color:#466685;font-size:14px}
+.ll-file .ll-get{justify-content:flex-end;min-height:36px}
+.ll-related{border-top:var(--rule);padding:22px 0;gap:13px 2.6vw;background:transparent;font-size:15px}
+.ll-related a{color:#075c94}
+.ll-old{border-top:1px solid #4087b962;margin-top:15px}
+#ll-reader{padding:0;border:0;background:#f1f7fc;border-radius:8px;position:fixed;inset:0;width:min(828px,96vw);max-width:96vw;max-height:95dvh;margin:auto;overflow:hidden}
+#ll-reader::backdrop{background:#031834b8;backdrop-filter:blur(5px)}
+#ll-reader .ll-tools{justify-content:center;gap:14px;height:58px;padding:4px 12px;background:linear-gradient(101deg,#0c2957,#075563);color:#fff}
+.ll-tools a,.ll-tools output{color:#e0f8ff}
+.ll-tools a{font-size:15px;margin-left:auto}
+.ll-paper{height:calc(94dvh - 58px);overflow:auto;overscroll-behavior:contain}
+.ll-paper img{display:block;width:100%;height:auto;max-width:none}
+body:has(#ll-reader[open]){overflow:hidden}
+@media(max-width:1100px){
+ .ll-file>div{grid-template-columns:1fr;gap:3px}
+ .ll-jumps{gap:6px 14px}
+ .ll-copy p{margin:11px 0 18px}
+ .ll-jumps{margin-top:20px}
+}
+@media(max-width:800px){
+ .ll-now{grid-template-columns:1fr;gap:19px}
+ .ll-book{width:100%;max-width:550px;margin:auto}
+ #inset .ll-copy h2{margin-top:9px;font-size:clamp(23px,6.4vw,33px)}
+ .ll-copy p{font-size:16px;line-height:1.6}
+ .ll-jumps{margin-top:16px;padding-top:9px;gap:4px 18px}
+ .ll-jumps>span{display:none}
+ .ll-jumps button{font-size:13px}
+ .ll-eyebrow{font-size:13px}
+ .ll-stage{padding:17px 0;min-height:255px}
+ #ll-expand{width:min(50%,186px)}
+ .ll-select{margin-top:9px}
+ .ll-select select{font-size:13px;padding:8px 4px}
+ .ll-title{gap:5px}
+ .ll-title span{font-size:13px}
+ .ll-buttons a:first-child{padding:9px 16px;font-size:15px}
+ .ll-file{grid-template-columns:minmax(0,1fr) 65px;gap:3px 10px}
+ .ll-file .ll-get{grid-area:1/2/3/3}
+ .ll-file>div a{font-size:15px}
+ .ll-file>div p{font-size:15px}
+ .ll-file>a:not(.ll-get){font-size:13px}
+ .ll-paper img{min-width:620px}
+ .ll-tools button{height:32px;width:32px}
+ #ll-reader .ll-tools{gap:7px}
+}
+@media(max-width:460px){
+ .ll-jumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ .ll-jumps button{justify-content:center;gap:2px}
+ .ll-jumps button small{font-size:10px}
+ .ll-title{display:block}
+}
+@media(max-width:359px){.ll-jumps button small{display:none}.ll-select{gap:6px}.ll-eyebrow{gap:7px}}
+@media(prefers-reduced-motion:reduce){#ll-expand:hover:before,#ll-expand:hover:after{transform:none}}
 </style></head>
 <body data-screen="home">
 <div id="overture" hidden>
@@ -3092,6 +3192,82 @@ const topicsByPage=[
  ['摘要与研究问题','相关工作与研究范围','样本构造与版本约束','预算约束下的成组评测','等成本排序反例','漏检的证据有何不同','讨论与结论'],
  ['实验总览','代表作组合','书目与版本','方法复用与性能比较','候选窗口与重建','读窗预算与证据','候选顺序与动作权限','提问与联合弃权','等成本关系覆盖','逐篇删除检验','复算方法与适用边界']
 ];
+const LibraryV11=(function libraryFeature(){
+ const base='./library/v11/';
+ const url=base+'ScholarInsight-report.pdf';
+ const topics=[
+  '摘要、引言与代表作筛选','筛选稳定性与系统设计','动态决策与检索覆盖','施引样本与选读效率','幽默翻译的跨段落查证','引用者身份与 SciCite 评测','排序反转与比较方向误判','产业应用、研究局限与结论','参考文献',
+  '原始证据与复现设置','逐篇核查与单窗口对照','阅读预算的 12 档对照','第三步的证据取舍与提前停止','姓名匹配与措辞实验','评分原表和报告漏报','方法采用与混合微调溯源','配对条件与排序反转','反例敏感性与模型投票','CompTra 十个方向的原表','企业复现、代码与数据复用','传播记录与 CompTra 撤证','比较方向与跨论文追溯','缺失书目时的停止条件'
+ ];
+ const files=[['coverage-flow','施引文献筛选','153 条候选，44 篇定位，27 篇新增','表 2','report',4],['reading-budget','动态选读对照','12 档预算与逐篇配平结果','表 11 · 附录 C.4','read',12],['scicite','SciCite 方法引用识别','1,861 条测试引文，方法类 F1 从 63.6% 升至 80.2%','表 6','eval',6]];
+ const links=[['cases','谁在使用 MAPS'],['trace','混合微调溯源'],['read','动态选读实验'],['case','CompTra 核查'],['industry','产业与开源']];
+ const code=n=>String(n).padStart(2,'0');
+ const arrow='<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>';
+ const options=topics.map((label,i)=>`<option value="${i+1}">${code(i+1)}　${label}</option>`).join('');
+ const ext='target="_blank" rel="noopener noreferrer"';
+ function render(){
+  const host=$('#page');
+  const old=document.createElement('section');old.className='ll-old';old.id='history-files';
+  old.append(...host.childNodes);
+  old.querySelector('.lead').remove();
+  old.querySelector('.note').textContent='早期研究基于 22 篇施引论文与 31 处登记引文。历史任务中，D06 和 N01–N09 共 10 份指定版本的原件仍待补齐，影响 13 项核查。';
+  old.insertAdjacentHTML('afterbegin','<div class="ll-title"><h2>历史存档</h2><span>早期论文、完整实验报告及原始附件</span></div>');
+  old.querySelector('#folio1 .caption').textContent='课程报告附录 L 引用本报告第 4 页，保留原版及页码。';
+  host.innerHTML=`<div class="ll-now">
+   <article class="ll-copy">
+    <div class="ll-eyebrow">最新课程报告 <span>2026.12</span><i></i> PDF　23 页</div>
+    <h2>面向学术影响力调研的<br><em>引文追踪智能体</em></h2>
+    <p>哪些团队实际使用了 MAPS？混合微调由谁提出？从王瑞合著的两篇代表作出发，沿着 44 篇施引论文的正文和书目，追查方法的使用与归属。</p>
+    <div class="ll-buttons"><a id="ll-open" ${ext} href="${url}">阅读报告 <span>↗</span></a><a class="ll-get" href="${url}" download="ScholarInsight_课程报告_公开版.pdf">${arrow}下载 PDF</a></div>
+    <div class="ll-jumps"><span>重点章节</span>${[[4,'样本筛选'],[12,'阅读预算'],[16,'贡献归属'],[21,'撤证演示']].map(([n,t])=>`<button data-ll-go="${n}">${t}<small>${code(n)}</small></button>`).join('')}</div>
+   </article>
+   <section class="ll-book" aria-label="课程报告逐页预览">
+    <div class="ll-stage">
+     <button class="ll-prev" type="button" aria-label="报告上一页">‹</button>
+     <button type="button" id="ll-expand" title="放大阅读"><img class="ll-sheet" alt="课程报告预览" width="786" height="1112" fetchpriority="high"><span>放大预览　⤢</span></button>
+     <button class="ll-next" type="button" aria-label="报告下一页">›</button>
+    </div>
+    <label class="ll-select"><select aria-label="课程报告章节">${options}</select><output class="ll-number"></output></label>
+   </section>
+  </div>
+  <section class="ll-data"><div class="ll-title"><h2>配套实验数据</h2><span>数据按课程报告整理，可下载 CSV</span></div>
+   ${files.map(([slug,title,note,ref,dest,n])=>`<div class="ll-file"><div><a href="#impact/${dest}">${title} <span>↗</span></a><p>${note}</p></div><a ${ext} href="${url}#page=${n}">${ref} ↗</a><a class="ll-get" href="${base+slug}.csv" download="${slug}.csv">${arrow} CSV</a></div>`).join('')}
+  </section><div class="x-library ll-related"><b>交互演示</b>${links.map(([k,v])=>`<a href="#impact/${k}">${v} ↗</a>`).join('')}</div>
+  <dialog id="ll-reader" aria-label="报告大图预览"><div class="ll-tools"><button class="ll-prev" aria-label="大图上一页">‹</button><output class="ll-number"></output><button class="ll-next" aria-label="大图下一页">›</button><a ${ext} id="ll-pdf" href="${url}">原页 ↗</a><button class="ll-close" aria-label="关闭大图">×</button></div><div class="ll-paper"><img alt="" width="786" height="1112"></div></dialog>`;
+  host.append(old);
+  const sel=$('.ll-select select'),sheet=$('.ll-sheet'),reader=$('#ll-reader'),zoom=$('.ll-paper img');
+  let idx=1;
+  function show(n,update=true){
+   if(!Number.isInteger(n)||n<1||n>topics.length)return;
+   idx=n;
+   const src=base+'p'+code(n)+'.jpg',title='课程报告第 '+n+' 页，'+topics[n-1];
+   $('#ll-open').href=$('#ll-pdf').href=url+'#page='+n;
+   $('#ll-open').innerHTML=(n===1?'阅读报告':'阅读第 '+n+' 页')+' <span>↗</span>';
+   sel.value=String(n);
+   sheet.alt=title;
+   $('#ll-expand').setAttribute('aria-label','放大'+title);
+   const changed=sheet.getAttribute('src')!==src;
+   if(changed){sheet.src=src;if(!paused)sheet.animate([{opacity:.6,transform:'perspective(760px) rotateY(-21deg)'},{opacity:1,transform:'none'}],{duration:250,easing:'ease-out'})}
+   if(reader.open){zoom.alt=title;zoom.src=src;$('.ll-paper').scrollTop=0}
+   $$('.ll-number').forEach(o=>o.textContent=code(n)+' / 23');
+   $$('.ll-prev').forEach(b=>b.disabled=n===1);
+   $$('.ll-next').forEach(b=>b.disabled=n===23);
+   $$('[data-ll-go]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.llGo===n)));
+   if(update)history.replaceState(null,'',n===1?'#files':'#files/report/'+n);
+  }
+  sel.onchange=()=>show(Number(sel.value));
+  $$('.ll-prev').forEach(el=>el.onclick=()=>show(idx-1));
+  $$('.ll-next').forEach(el=>el.onclick=()=>show(idx+1));
+  $$('[data-ll-go]').forEach(el=>el.onclick=()=>{show(+el.dataset.llGo);if(innerWidth<=800)$('.ll-book').scrollIntoView({block:'center',behavior:paused?'instant':'smooth'})});
+  $('#ll-expand').onclick=()=>{reader.showModal();show(idx,false)};
+  reader.querySelector('.ll-close').onclick=()=>reader.close();
+  reader.onclick=e=>{if(e.target===reader)reader.close()};
+  reader.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(idx+(e.key==='ArrowRight'?1:-1))}};
+  const n=Number(location.hash.match(/^#files\/report\/(\d{1,2})$/)?.[1]);
+  show(n>0&&n<=23?n:1,false);
+ }
+ return {render};
+})();
 function shelves(docs){
  const pdfs=[docs[0],docs[2]];
  $('#page').innerHTML=`<p class="lead">从目录中选择章节，预览原页。点预览图可在新窗口打开对应的 PDF。</p>
@@ -3611,7 +3787,7 @@ function bonus(l,use,adapt){
   };
   a.hidden=!links[screen];
   if(links[screen]){a.href='#impact/'+links[screen][0];a.textContent=links[screen][1]+' ↗'}
-  if(screen==='files')$('#page').insertAdjacentHTML('afterbegin',Study.summary()+`<div class="x-library"><b>课程报告　实证专题</b>${to('impact/cases','团队案例')}${to('impact/trace','贡献归属')}${to('impact/industry','产业与开源')}${to('impact/eval','SciCite 结果')}${to('impact/review','复查回执')}</div><p class="x-base">历史研究存档　/　以下论文、完整实验报告与附件沿用原版。新报告的主运行结果、选读实验与实证表格可在上方专题中浏览和导出。</p>`);
+  if(screen==='files')LibraryV11.render();
  }
  function search(q){
   const picks=[['case','CompTra 核查 · F01 / F02 资源复用、多语适配、性能比较 · C11 SciFact 规则误判',''],['industry','Google Gemini 1.5 Pro 复现 MAPS · 产业与开源 Hugging Face 33 个仓库','G'],['report','课程报告 · 153 条线索，44 篇定位，27 篇新增 · Sagot / Martins / Ghanem / Witbrock',''],['read','动态选读 · 59 窗 / 68 窗，Su 幽默翻译 HDM 基线与结果 · Vatsal · 表 11',''],['cases/L','刘挺 · 哈工大 · CCF 会士团队怎样使用 MAPS','L'],['cases/N','澳门大学与 DeepTranx · NovelTrans 和 d-MAPS','N'],
