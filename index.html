@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<meta name="version" content="ScholarInsight V11">
-<meta name="library" content="course-report-v11">
+<meta name="version" content="ScholarInsight V12">
+<meta name="library" content="course-report-v12">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' data:;media-src 'self';base-uri 'none';form-action 'none'">
 <title>ScholarInsight · 学者洞察</title>
@@ -1285,6 +1285,70 @@ body:has(#ll-reader[open]){overflow:hidden}
 }
 @media(max-width:359px){.ll-jumps button small{display:none}.ll-select{gap:6px}.ll-eyebrow{gap:7px}}
 @media(prefers-reduced-motion:reduce){#ll-expand:hover:before,#ll-expand:hover:after{transform:none}}
+
+.sr-page{--edge:1px solid #20709d35;--caption:'Segoe UI','Microsoft YaHei',sans-serif;overflow-wrap:anywhere}
+.sr-row,.sr-kicker,.ll-survey{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.sr-scope,.sr-foot,.sr-note,.sr-tip{color:#39546e;font:15px/1.9 var(--caption)}
+.sr-scope a,.sr-people a{margin:0 4px}
+.sr-grid{display:grid;grid-template-columns:minmax(310px, .86fr) 1.3fr;gap:clamp(24px,3vw,54px);align-items:start;margin-top:25px}
+.sr-cover{color:#effbff;padding:clamp(22px,2.25vw,42px);background:radial-gradient(ellipse 85% 85% at 102% 3%,#008d984f,transparent),radial-gradient(ellipse 77% 65% at 18% 20%,#1857b5a8,transparent),linear-gradient(133deg,#0c2857,#07335b 55%,#075766);border-radius:8px;box-shadow:0 9px 35px #12427110}
+.sr-kicker,.sr-path,.sr-decision>span{font:14px/1.65 var(--caption);color:#a1efed}
+#inset .sr-cover h3{font:600 clamp(21px,1.8vw,30px)/1.45 var(--caption);color:white;margin:16px 0 20px}
+.sr-modes{display:flex;gap:4px;background:#051e4391;padding:4px;border:1px solid #76b8ff4a;border-radius:6px}
+.sr-modes button{flex:1;font:15px/1.55 var(--caption);text-align:center;border:none;border-radius:3px;padding:9px 2px;color:#e5f1ff;background:transparent;box-shadow:none;transition:background .25s}
+.sr-modes button:hover{background:#038b9e55}.sr-modes button[aria-pressed=true]{background:linear-gradient(107deg,#ecf4ff,#b0faf1);font-weight:600;color:#064776}
+.sr-modes button:focus-visible{outline:2px solid white;outline-offset:2px}
+.sr-path{display:flex;justify-content:space-between;margin:30px 0 23px;text-align:center;color:#f1fbff;letter-spacing:.03em}
+.sr-path>div{flex:1;position:relative}
+.sr-path small{font:600 12px var(--caption);letter-spacing:.06em;color:#85e4fe}
+.sr-path i{display:block;width:10px;height:10px;border-radius:50%;margin:10px auto 13px;background:white;box-shadow:0 0 0 5px #42d9ff40,0 0 16px #56feee}
+.sr-path>div+div i:before{content:'';position:absolute;height:2px;left:calc(-50% + 8px);width:calc(100% - 16px);margin-top:4px;background:linear-gradient(90deg,#318bff,#a1fff4,#1cdcca);background-size:180% 100%}
+.sr-path .sr-dim,.sr-path .sr-dim small{color:#b8cdda}
+.sr-path .sr-dim i{box-shadow:0 0 0 2px #83a9be;background:#0c3963}
+.sr-path>div+.sr-dim i:before{background:none;border-top:1px dashed #849fb5}
+.sr-decision{border-top:1px solid #c0e8ff52;padding-top:19px}
+.sr-decision strong{display:block;color:white;font:600 clamp(19px,1.55vw,26px)/1.55 var(--caption);margin-top:4px}
+#inset .sr-decision p{color:#ecfaff;margin:10px 0 0;line-height:1.8}
+.sr-paper{font:600 18px/1.45 Georgia,'Times New Roman',serif;color:#12365d}
+.sr-page details{padding:10px 0;margin:0;box-shadow:none;background:none;border:0}
+.sr-page summary{color:#07648b;font:14px/1.65 var(--caption);cursor:pointer;list-style:revert}
+.sr-page summary:hover{color:#0655bc}
+.sr-entry{border-top:var(--edge);padding:14px 0;position:relative}
+.sr-page blockquote{margin:8px 0 5px;border-left:2px solid #15b5b0;font:16px/1.52 Georgia,serif;padding:1px 0 1px 14px;color:#1c3e63;background:none}
+#inset .sr-entry p,#inset .sr-page details p{margin:4px 0;line-height:1.6;font-size:16px}
+.sr-entry small,.sr-others small{display:block;color:#547088;font:12px/1.6 Consolas,monospace;letter-spacing:.035em}
+.sr-foot{padding:15px 0;border-block:var(--edge);margin-top:14px}
+.sr-others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.4%}
+.sr-others article{border-top:2px solid #3184be;padding:13px 0}
+.sr-others article:nth-child(2){border-color:#06afa4}
+.sr-others article:nth-child(3){border-color:#1583a1}
+#inset .sr-others p{margin:6px 0;line-height:1.7}
+.sr-others .sr-paper{margin-top:15px;font-size:16px}
+.sr-people details{padding:13px 0;border-bottom:var(--edge)}
+.sr-people summary b{display:inline-block;min-width:212px;font-size:16px}
+.sr-people summary span{color:#415e7b;font-size:15px}
+.sr-people p{padding-left:18px}
+.sr-tip{padding:18px 0;border-top:var(--edge)}
+.ll-survey{margin:20px 0 0;padding:15px 18px;border-left:3px solid #09aca9;background:linear-gradient(105deg,#dcefffad,#c6f6f13d);font-size:15px;color:#0e4773}
+.ll-survey a{color:#0059af;font-weight:600}
+.ll-survey a:hover{text-decoration:underline;text-underline-offset:4px}
+.ll-survey small{font-size:13px;color:#376078}
+@media(min-width:1060px) and (min-height:800px){.sr-cover{position:sticky;top:100px}}
+@media(max-width:900px){.sr-grid{grid-template-columns:1fr}.sr-others{grid-template-columns:1fr;gap:4px}.sr-people summary span{display:block;margin:4px 0 0 18px}}
+@media(max-width:560px){.sr-scope,.sr-foot{font-size:14px}.sr-cover{padding:18px 16px}.sr-modes button,.sr-path{font-size:13px}.sr-path{margin:18px 0}.sr-page .v-cite{font-size:13px}.sr-row{gap:5px}.sr-page blockquote{font-size:15px}.ll-survey{padding:12px;margin-top:14px}.ll-survey small{line-height:1.7}.sr-entry b{font-size:15px}}
+
+
+.sr-presets,.sr-presets>div{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px}
+.sr-presets{margin:0 0 18px;border-bottom:1px solid #305b8730;padding:0 0 12px;gap:9px 22px}
+.sr-presets a,.sr-presets button{background:none;box-shadow:none;border:0;border-radius:3px;color:#265274;font:14px/1.5 'Segoe UI','Microsoft YaHei',sans-serif}
+.sr-presets a{color:#005caa}
+.sr-presets button{padding:6px 11px}
+.sr-presets button:hover,.sr-presets button[aria-pressed=true]{background:#d3eeeec7;color:#006968;box-shadow:inset 0 -2px #02b6af}
+.sr-diff{font-size:13px;color:#495d70;line-height:1.8;margin-top:12px}
+.sr-diff[hidden]{display:none}
+@media(max-width:620px){.ll-now .ll-jumps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.ll-now .ll-jumps>span{display:none}.ll-now .ll-jumps button{flex-flow:column-reverse;align-items:center;gap:3px;padding:5px 0;font-size:clamp(12px,3.35vw,14px)}.ll-now .ll-jumps button small{display:block;align-self:center;font-size:12px}
+.sr-presets>div{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.sr-presets button{font-size:13px;padding:7px 0;grid-column:span 2}.sr-presets button:nth-last-child(-n+2){grid-column:span 3}}
 </style></head>
 <body data-screen="home">
 <div id="overture" hidden>
@@ -1331,7 +1395,7 @@ body:has(#ll-reader[open]){overflow:hidden}
 <div id="inset" class="rail">
 <div class="sectiontitle"><div class="identity"><h1 id="heading"></h1><small id="sub"></small></div><div class="actions"><a id="impactLink" hidden></a><button id="reset">恢复默认</button><button id="export" class="solid">导出当前表 ↓</button></div></div>
 <div id="page"></div>
-<footer>ScholarInsight　 /　 学者洞察 <span>课程报告　·　V11　·　2026.12</span></footer>
+<footer>ScholarInsight　 /　 学者洞察 <span>课程报告　·　V12　·　2026.12</span></footer>
 </div></main>
 <dialog id="detail" aria-labelledby="detailTitle"><form method="dialog"><button aria-label="关闭" class="close">×</button></form><div id="view"></div></dialog>
 <dialog id="quick" aria-label="搜索研究资料"><form method="dialog"><button class="close" aria-label="关闭">×</button></form><label for="query">搜索研究资料</label><input id="query" type="search" placeholder="输入题名、学者、证据编号或 SHA256" autocomplete="off"><div id="results"></div></dialog>
@@ -3187,14 +3251,14 @@ function promptPlot(rows){
 }
 
 
-const LibraryV11=(function libraryFeature(){
- const base='./library/v11/';
+const LibraryV12=(function libraryFeature(){
+ const base='./library/v12/';
  const url=base+'ScholarInsight-report.pdf';
  const topics=[
   '摘要、引言与代表作筛选','筛选稳定性与系统设计','动态决策与检索覆盖','施引样本与选读效率','幽默翻译的跨段落查证','引用者身份与 SciCite 评测','排序反转与比较方向误判','产业应用、研究局限与结论','参考文献',
-  '原始证据与复现设置','逐篇核查与单窗口对照','阅读预算的 12 档对照','第三步的证据取舍与提前停止','姓名匹配与措辞实验','评分原表和报告漏报','方法采用与混合微调溯源','配对条件与排序反转','反例敏感性与模型投票','CompTra 十个方向的原表','企业复现、代码与数据复用','传播记录与 CompTra 撤证','比较方向与跨论文追溯','缺失书目时的停止条件'
+  '原始证据与复现设置','逐篇核查与单窗口对照','阅读预算的 12 档对照','第三步的证据取舍与提前停止','姓名匹配与措辞实验','评分原表和报告漏报','方法采用与混合微调溯源','配对条件与排序反转','反例敏感性与模型投票','CompTra 十个方向的原表','企业复现、代码与数据复用','传播记录与 CompTra 撤证','比较方向与跨论文追溯','追溯停止条件与调研报告全文 · 附录 N','从并列引用追到实验结果','方法使用、策略评价与学者身份','学者身份依据与证据范围'
  ];
- const files=[['coverage-flow','施引文献筛选','153 条候选，44 篇定位，27 篇新增','表 2','report',4],['reading-budget','动态选读对照','12 档预算与逐篇配平结果','表 11 · 附录 C.4','read',12],['scicite','SciCite 方法引用识别','1,861 条测试引文，方法类 F1 从 63.6% 升至 80.2%','表 6','eval',6]];
+ const files=[['coverage-flow','施引文献筛选','153 条候选，44 篇定位，27 篇新增','表 2','report',4],['reading-budget','动态选读对照','12 档预算与逐篇配平结果','表 11 · 附录 C.4','read',12],['survey-evidence','调研报告证据索引','4 篇论文的 6 处原文定位，含书目页、版本和 PDF 指纹','附录 N','survey',23],['scicite','SciCite 方法引用识别','1,861 条测试引文，方法类 F1 从 63.6% 升至 80.2%','表 6','eval',6]];
  const links=[['cases','谁在使用 MAPS'],['trace','混合微调溯源'],['read','动态选读实验'],['case','CompTra 核查'],['industry','产业与开源']];
  const code=n=>String(n).padStart(2,'0');
  const arrow='<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>';
@@ -3204,11 +3268,11 @@ const LibraryV11=(function libraryFeature(){
   const host=$('#page');
   host.innerHTML=`<div class="ll-now">
    <article class="ll-copy">
-    <div class="ll-eyebrow">最新课程报告 <span>2026.12</span><i></i> PDF　23 页</div>
+    <div class="ll-eyebrow">课程报告终稿 <span>2026.12</span><i></i> PDF　26 页</div>
     <h2>面向学术影响力调研的<br><em>引文追踪智能体</em></h2>
     <p>哪些团队实际使用了 MAPS？混合微调由谁提出？从王瑞合著的两篇代表作出发，沿着 44 篇施引论文的正文和书目，追查方法的使用与归属。</p>
     <div class="ll-buttons"><a id="ll-open" ${ext} href="${url}">阅读报告 <span>↗</span></a><a class="ll-get" href="${url}" download="ScholarInsight_课程报告_公开版.pdf">${arrow}下载 PDF</a></div>
-    <div class="ll-jumps"><span>重点章节</span>${[[4,'样本筛选'],[12,'阅读预算'],[16,'贡献归属'],[21,'撤证演示']].map(([n,t])=>`<button data-ll-go="${n}">${t}<small>${code(n)}</small></button>`).join('')}</div>
+    <div class="ll-survey"><a id="ll-survey" href="#impact/survey">阅读智能体调研报告 ↗</a><small>附录 N　·　第 23–26 页</small></div><div class="ll-jumps"><span>重点章节</span>${[[4,'样本筛选'],[12,'阅读预算'],[16,'贡献归属'],[21,'撤证演示'],[23,'调研全文']].map(([n,t])=>`<button data-ll-go="${n}">${t}<small>${code(n)}</small></button>`).join('')}</div>
    </article>
    <section class="ll-book" aria-label="课程报告逐页预览">
     <div class="ll-stage">
@@ -3216,10 +3280,10 @@ const LibraryV11=(function libraryFeature(){
      <button type="button" id="ll-expand" title="放大阅读"><img class="ll-sheet" alt="课程报告预览" width="786" height="1112" fetchpriority="high"><span>放大预览　⤢</span></button>
      <button class="ll-next" type="button" aria-label="报告下一页">›</button>
     </div>
-    <label class="ll-select"><select aria-label="课程报告章节">${options}</select><output class="ll-number"></output></label>
+    <label class="ll-select"><select aria-label="课程报告章节">${options}</select><output class="ll-number"></output></label><div class="sr-diff" hidden>第 10 页 A.2 写明主运行比对 11 份文件，提交包的 verify.py 按 10 份核对。两组实际选读量分别为 68 窗和 44 窗。</div>
    </section>
   </div>
-  <section class="ll-data"><div class="ll-title"><h2>配套实验数据</h2><span>数据按课程报告整理，可下载 CSV</span></div>
+  <section class="ll-data"><div class="ll-title"><h2>实验数据与原文索引</h2><span>数据按课程报告整理，可下载 CSV</span></div>
    ${files.map(([slug,title,note,ref,dest,n])=>`<div class="ll-file"><div><a href="#impact/${dest}">${title} <span>↗</span></a><p>${note}</p></div><a ${ext} href="${url}#page=${n}">${ref} ↗</a><a class="ll-get" href="${base+slug}.csv" download="${slug}.csv">${arrow} CSV</a></div>`).join('')}
   </section><div class="x-library ll-related"><b>交互演示</b>${links.map(([k,v])=>`<a href="#impact/${k}">${v} ↗</a>`).join('')}</div>
   <dialog id="ll-reader" aria-label="报告大图预览"><div class="ll-tools"><button class="ll-prev" aria-label="大图上一页">‹</button><output class="ll-number"></output><button class="ll-next" aria-label="大图下一页">›</button><a ${ext} id="ll-pdf" href="${url}">原页 ↗</a><button class="ll-close" aria-label="关闭大图">×</button></div><div class="ll-paper"><img alt="" width="786" height="1112"></div></dialog>`;
@@ -3231,15 +3295,15 @@ const LibraryV11=(function libraryFeature(){
    const src=base+'p'+code(n)+'.jpg',title='课程报告第 '+n+' 页，'+topics[n-1];
    $('#ll-open').href=$('#ll-pdf').href=url+'#page='+n;
    $('#ll-open').innerHTML=(n===1?'阅读报告':'阅读第 '+n+' 页')+' <span>↗</span>';
-   sel.value=String(n);
+   sel.value=String(n);$('.sr-diff').hidden=n!==10;
    sheet.alt=title;
    $('#ll-expand').setAttribute('aria-label','放大'+title);
    const changed=sheet.getAttribute('src')!==src;
    if(changed){sheet.src=src;if(!paused)sheet.animate([{opacity:.6,transform:'perspective(760px) rotateY(-21deg)'},{opacity:1,transform:'none'}],{duration:250,easing:'ease-out'})}
    if(reader.open){zoom.alt=title;zoom.src=src;$('.ll-paper').scrollTop=0}
-   $$('.ll-number').forEach(o=>o.textContent=code(n)+' / 23');
+   $$('.ll-number').forEach(o=>o.textContent=code(n)+' / '+topics.length);
    $$('.ll-prev').forEach(b=>b.disabled=n===1);
-   $$('.ll-next').forEach(b=>b.disabled=n===23);
+   $$('.ll-next').forEach(b=>b.disabled=n===topics.length);
    $$('[data-ll-go]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.llGo===n)));
    if(update)history.replaceState(null,'',n===1?'#files':'#files/report/'+n);
   }
@@ -3252,7 +3316,7 @@ const LibraryV11=(function libraryFeature(){
   reader.onclick=e=>{if(e.target===reader)reader.close()};
   reader.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(idx+(e.key==='ArrowRight'?1:-1))}};
   const n=Number(location.hash.match(/^#files\/report\/(\d{1,2})$/)?.[1]);
-  show(n>0&&n<=23?n:1,false);
+  show(n>0&&n<=topics.length?n:1,false);
  }
  return {render};
 })();
@@ -3278,10 +3342,10 @@ const Study=(function studyScope(){
  const summary=()=>`<div class="v-scope"><div class="v-small">研究总览　 /　 2026.12.16　采集快照</div>
  <h2>153 条线索，44 篇找到了正文引文</h2>
  <p>王瑞合著的两篇机器翻译代表作，一篇记录研究沿革，一篇把 MAPS 带入后续实验。系统先将书目和正文对上，再追读方法与结果。</p>
- <div class="v-quick">${to('impact/report','查看 27 篇新增样本的筛选过程')}${to('impact/read','重放动态选读')}${to('impact/case','核对 CompTra 比较方向')}</div></div>`;
+ <div class="v-quick">${to('impact/survey','阅读智能体调研报告')}${to('impact/report','查看 27 篇新增样本的筛选过程')}${to('impact/read','重放动态选读')}${to('impact/case','核对 CompTra 比较方向')}</div></div>`;
  function report(){
   out=[['检索阶段','领域适应综述','MAPS','合计','说明'],...counts,['参照位置','引用性质','用途','原文','页码'],...seeds.map(([k,n,t,id,p])=>[k,n,t,paper(id,p),p]),['学者','身份','用途','编号','原文'],...names.map(([n,t,b,desc,id,p,k])=>[n,t,b,k,paper(id,p)])];
-  return `<div class="v-story"><div class="v-small">主运行　/　2026.12.16　·　课程报告第 3–6 页</div><h2>从 153 条线索追到 44 篇施引论文</h2>
+  return `<div class="v-story"><div class="v-small">主运行　/　2026.12.16　·　课程报告第 3–6 页</div><h2>从 153 条线索追到 44 篇施引论文</h2><div class="v-quick">${to('impact/survey','查看调研报告与原句')}${to('files/report/23','附录 N 全文')}</div>
    <div class="v-columns"><section class="v-night"><div class="v-cap">书目与正文逐层匹配 <span>篇数按代表作分列</span></div>
    <div class="v-numbers v-legend"><span>检索阶段</span><span>综述</span><span>MAPS</span><span>合计</span></div>
    ${counts.map(([n,a,b,t])=>`<div class="v-numbers"><span>${n}</span><span>${a}</span><span>${b}</span><strong>${t}</strong><div><i style="width:${a/1.53}%"></i><i style="width:${b/1.53}%"></i></div></div>`).join('')}
@@ -3400,7 +3464,7 @@ const Reading=(function readStudy(){
    <div class="v-columns v-logs"><div><b>选读日志</b><p>${log}</p></div><div><b>报告首段</b><p>${conclusion}</p></div></div>
    <p>${why} 链接指向未修改的论文。这里重放的是固定候选上的措辞实验。</p>
    <div class="v-band"><strong>同样读 59 窗</strong><div>42 篇读到的证据完全一致。Su 等的结果句从第 7 步提前到第 3 步，但在 Vatsal 等的综述里，动态选读先找到第 14 页的合引，漏掉了第 9 页的关键词、主题与示例提取步骤。这项遗漏没有反映在 5 处参照的命中数中。</div></div>
-   <div class="v-quick">${to('impact/report','回查 5 处参照')}${to('impact/trace','跨论文追溯')}${to('impact/case','方法复用与比较方向')}</div></div>`
+   <div class="v-quick">${to('impact/survey','逐句核对幽默翻译案例')}${to('impact/report','回查 5 处参照')}${to('impact/trace','跨论文追溯')}${to('impact/case','方法复用与比较方向')}</div></div>`
  }
  return {view,refresh};
 })();
@@ -3503,6 +3567,53 @@ const CompTra=(()=>{
 })();
 
 /* Fixed-source inspection. Every source and decision is defined by the audited team slice. */
+const Survey=(()=>{
+ const {evidence:rows,profiles}={"evidence":[{"id":"M250709259-01","title":"Psychology-Driven Enhancement of Humour Translation","version":"2507.09259v1","tag":"提及或语境待核","page":"2","refpage":"14","url":"https://arxiv.org/pdf/2507.09259v1#page=2","marker":"[42, 15]","pdf_sha256":"a3ad66608cbe9e9a36bf5c3fb35adeb801072075780bc2885f778e60a1bc41d0","bib":"https://arxiv.org/pdf/2507.09259v1#page=14","short":"translation has become a prominent domain where LLMs demonstrate remarkable capacity and competence [42, 15]."},{"id":"M250709259-02","title":"Psychology-Driven Enhancement of Humour Translation","version":"2507.09259v1","tag":"基线使用及正面措辞","page":"7","refpage":"14","url":"https://arxiv.org/pdf/2507.09259v1#page=7","marker":"[15]","pdf_sha256":"a3ad66608cbe9e9a36bf5c3fb35adeb801072075780bc2885f778e60a1bc41d0","bib":"https://arxiv.org/pdf/2507.09259v1#page=14","short":"Additionally, we use DUAL-REFLECT [5] and MAPS [15], which are the state-of-the-art translation approaches, as our baselines."},{"id":"M250709259-08","title":"Psychology-Driven Enhancement of Humour Translation","version":"2507.09259v1","tag":"比较限制","page":"8","refpage":"14","url":"https://arxiv.org/pdf/2507.09259v1#page=8","marker":"HDM outperforms all baselines","pdf_sha256":"a3ad66608cbe9e9a36bf5c3fb35adeb801072075780bc2885f778e60a1bc41d0","bib":"https://arxiv.org/pdf/2507.09259v1#page=14","short":"HDM outperforms all baselines in terms of humour, fluency, and coherence in automatic metrics."},{"id":"S210406951-01","title":"Domain Adaptation and Multi-Domain Adaptation for Neural Machine Translation: A Survey","version":"2104.06951v2","tag":"工作沿革","page":"3","refpage":"49","url":"https://arxiv.org/pdf/2104.06951v2#page=3","marker":"Chu & Wang, 2020","pdf_sha256":"c4b26a923f877a6aa93048277f6f2782f803b5da4bf49334e56000eef9a71f04","bib":"https://arxiv.org/pdf/2104.06951v2#page=49","short":"later extended with some additional citations (Chu & Wang, 2020)."},{"id":"M251011919-05","title":"LLM Reasoning for Machine Translation: Synthetic Data Generation over Thinking Tokens","version":"2510.11919v1","tag":"实验纳入","page":"7","refpage":"17","url":"https://arxiv.org/pdf/2510.11919v1#page=7","marker":"MAPS","pdf_sha256":"6100f504a475b655402db9f3f4368aa0c87caa944f4e43e9ee4a602b4f9a01f4","bib":"https://arxiv.org/pdf/2510.11919v1#page=17","short":"We consider five modular prompting strategies: MAPS, SBYS, TEaR, Self-Refine and CompTra."},{"id":"M250914008-01","title":"Hala Technical Report: Building Arabic-Centric Instruction & Translation Models at Scale","version":"2509.14008v1","tag":"策略层面正向描述","page":"3","refpage":"10","url":"https://arxiv.org/pdf/2509.14008v1#page=3","marker":"[33]","pdf_sha256":"08b1d88db953671f2aeb9ecdf79f87f20a34e854f9953dacc13ba509631d5733","bib":"https://arxiv.org/pdf/2509.14008v1#page=10","short":"Creative strategies, such as searching for keywords / topics with multiple generations of candidates and selection [33], further improve quality."}],"profiles":[{"name":"Benoît Sagot","role":"法兰西公学院履历记载的 Inria ALMAnaCH 团队负责人","source":"https://www.college-de-france.fr/fr/chaire/benoit-sagot-informatique-et-sciences-numeriques-chaire-annuelle/biography","check":"论文署名与机构匹配履历","papers":["https://arxiv.org/pdf/2510.11919v1#page=1"]},{"name":"Bernard Ghanem","role":"KAUST 生成式人工智能卓越中心负责人","source":"https://www.kaust.edu.sa/en/study/faculty/bernard-ghanem","check":"论文署名与学校匹配校方简历","papers":["https://arxiv.org/pdf/2509.14008v1#page=1"]},{"name":"Michael Witbrock","role":"奥克兰大学计算机科学教授","source":"https://profiles.auckland.ac.nz/m-witbrock","check":"姓名、机构与 ORCID 一致","papers":["https://arxiv.org/pdf/2507.09259v1#page=1"]},{"name":"André F. T. Martins","role":"ELLIS Fellow、自然语言处理方向项目主任","source":"https://ellis.eu/programs/natural-language-processing","check":"ELLIS 名单与个人主页交叉确认，论文机构对应里斯本大学","papers":["https://arxiv.org/pdf/2504.12140v2#page=1","https://arxiv.org/pdf/2412.04205v2#page=1"]}]};
+ const {cite,to}=Study;
+ const prompts=['第 2 页把两篇论文并列在一起。单看这一句，无法确认作者实际用过 MAPS。','作者把 MAPS 列为实验基线，并肯定了这类翻译方法。下一步查结果表。','作者报告，HDM 在幽默度、流畅度和连贯性三项自动指标上都优于全部基线。'];
+ const other=[
+  ['综述沿革','Saunders 梳理了 2018 年综述和 2020 年扩充版的关系。'],
+  ['方法采用','Zebaze 等把 MAPS 列入五种提示策略，用它生成训练所需的推理轨迹。'],
+  ['策略评价','Hala 团队肯定了生成多个候选再筛选的策略。文中没有交代是否复现 MAPS。']
+ ];
+ const bib=r=>cite(r.bib,'书目 · 第 '+r.refpage+' 页');
+ const src=r=>cite(r.url,'原文 · 第 '+r.page+' 页');
+ const quote=r=>`<blockquote lang="en">“${E(r.short)}”</blockquote>`;
+ const heads=['证据编号','论文','分类','引文摘录','原文','书目','PDF SHA256'];
+ function view(st){
+  const first=st.survey==='first',visible=rows.slice(0,first?1:3),main=rows[0];
+  out=[heads,...visible.map(r=>[r.id,r.title,r.tag,r.short,r.url,r.bib,r.pdf_sha256])];
+  return `<section class="v-story sr-page">
+   <div class="sr-row"><div class="v-small">智能体调研报告　/　2026.12.16　·　主运行回放</div>${to('files/report/23','附录 N 全文 · 第 23–26 页')}</div>
+   <h2>后续论文如何使用王瑞参与的机器翻译研究？</h2>
+   <div class="sr-scope">从${cite('https://wangruinlp.github.io/','王瑞')}合著的${cite('https://www.jstage.jst.go.jp/article/ipsjjip/28/0/28_413/_article','领域适应综述')}和${cite('https://aclanthology.org/2024.tacl-1.13/','MAPS 论文')}出发，核对 2020–2026 年的公开文献。153 条线索中，44 篇同时匹配了书目和正文。${to('impact/report','样本筛选')}</div>
+   <div class="sr-grid">
+    <section class="sr-cover">
+     <div class="sr-kicker">幽默翻译实验 <span>Su 等 · 2025</span></div>
+     <h3>MAPS 是实验基线吗？</h3>
+     <div role="group" aria-label="切换幽默翻译论文的选读方式" class="sr-modes">
+     ${[['first','只读第一处'],['all','按证据追读']].map(([v,t])=>`<button type="button" data-act="survey" data-value="${v}" aria-pressed="${first===(v==='first')}">${t}</button>`).join('')}</div>
+     <div class="sr-path" aria-label="本篇阅读路径">${['并列提及','基线使用','实验结果'].map((label,i)=>`<div class="${first&&i?'sr-dim':''}"><small>P. ${rows[i].page}</small><i></i>${first&&i?'未读':label}</div>`).join('')}</div>
+     <div class="sr-decision" aria-live="polite"><span>本篇已读 ${visible.length} 窗</span><strong>${first?'暂缓判断':'确认使用，HDM 得分更高'}</strong><p>${first?'编号 [15] 与 [42] 并列出现，作者在介绍大模型翻译的进展。继续追读实验部分，才能判断 MAPS 的用途。':'实验设置说明作者用过 MAPS。结果表进一步说明，在这项幽默翻译实验中，HDM 在三项自动指标上都领先。'}</p></div>
+    </section>
+    <section class="sr-log">
+     <div class="sr-paper" lang="en">${E(main.title)}</div>
+     <details class="sr-bib"><summary>核对文献编号 [15] 与 MAPS 的对应关系</summary><p>He 等（2024）<i lang="en">Exploring Human-Like Translation Strategy with Large Language Models</i>。${bib(main)}</p></details>
+     ${visible.map((r,i)=>`<article class="sr-entry" style="--n:${i}"><div class="sr-row"><b>${E(r.tag)}</b>${src(r)}</div>${quote(r)}<p>${prompts[i]}</p><small>${E(r.id)}</small></article>`).join('')}
+     ${first?'<div class="sr-tip">切换到「按证据追读」，查看第 7 页和第 8 页如何改变判断。</div>':''}
+    </section>
+   </div>
+   <div class="sr-row sr-foot"><span>同一批 44 篇论文，单窗口对照读了 44 窗，主运行从 81 个窗口中选读了 68 窗。</span>${to('impact/read','对比 12 档阅读预算')}</div>
+   <div class="v-head"><h3>另外三篇论文，分别支持什么判断？</h3>${to('files/report/24','附录 N.3')}</div>
+   <div class="sr-others">${other.map(([label,lead],i)=>{const r=rows[3+i];return `<article><b>${label}</b><p>${lead}</p><details><summary>展开原句与书目</summary><div class="sr-paper">${E(r.title)}</div>${quote(r)}<div class="sr-row">${src(r)}${bib(r)}</div><small>${E(r.id)}</small></details></article>`}).join('')}</div>
+   <div class="v-head"><h3>四位学者参与了五篇论文</h3>${to('impact/cases','查看同年定向补查')}</div>
+   <div class="sr-people">${profiles.map(r=>`<details><summary><b>${E(r.name)}</b><span>${E(r.role)}</span></summary><p>${E(r.check)}。${cite(r.source,'身份依据')} ${r.papers.map((u,i)=>cite(u,'论文署名'+(r.papers.length>1?' '+(i+1):''))).join('　')}</p></details>`).join('')}</div>
+   <p class="sr-note">身份核对用于确认论文署名，研究行为归于作者团队。这里展示的是已保存的引文和判读结果，页码按对应 PDF 的文件顺序标注。去重后的 40 个标题中，27 篇符合新增分析条件。</p>
+   <div class="v-quick">${to('impact/case','CompTra 的适配与比较')}${to('impact/trace','追溯混合微调的提出者')}${to('files','下载报告和证据索引')}</div></section>`;
+ }
+ return {view};
+})();
+
 const Impact=(()=>{
  const {pool,anchors,sources,rules,changed,metrics,split,stages,queue,ref}=D.team;
  const pages={cases:'谁在用 MAPS',trace:'贡献归属',report:'研究总览',read:'动态选读',eval:'外部评测'};
@@ -3513,7 +3624,7 @@ const Impact=(()=>{
   '阿拉伯语金融翻译论文中的多篇合引','低资源翻译讨论以综述交代背景','近名文献实际指向 2018 年综述',
   'Dixit 等把混合微调归给 2020 年综述','综述将该方法指向更早的文献 [20]','2017 年论文已提出混合微调'
  ];
- const clean=()=>({off:new Set(),budget:3,cap:12,pair:false,variant:0,step:2,metric:'f1',second:true,filter:'all',q:''});
+ const clean=()=>({off:new Set(),budget:3,survey:'all',cap:12,pair:false,variant:0,step:2,metric:'f1',second:true,filter:'all',q:''});
  let st=clean(),tab='cases',branch='L';
  const chip=(action,value,label,on)=>`<button data-act="${action}" data-value="${value}" aria-pressed="${on}">${label}</button>`;
  const link=(k,label)=>{
@@ -3618,6 +3729,7 @@ function bonus(l,use,adapt){
   const cur=Math.min(st.step,count-1),[key,name,author,why,ids]=steps[cur];
   out=[['阅读上限','顺序','动作','文献','使用的证据','结果','说明'],...log.map((task,i)=>[st.budget,i+1,task,sources[steps[i][0]][0],steps[i][4].split(' ').filter(active).join(' '),title,reason])];
   return `<div class="x-between"><h2>混合微调，究竟是谁提出的？</h2><div class="x-pills"><span>最多读</span>${[1,2,3].map(i=>chip('budget',i,i+' 篇',st.budget===i)).join('')}</div></div>
+  <div class="sr-presets"><a href="#files/report/22">表 26 · 情景回放 ↗</a><div>${[['1','仅看施引论文'],['2','追到综述'],['3','追到原文'],['3-S3','撤去编号对应'],['3-P1','撤去方法提出句']].map(([v,t])=>chip('preset',v,t,st.budget===+v[0]&&(v.length===1?!st.off.size:st.off.size===1&&st.off.has(v.slice(2))))).join('')}</div></div>
   <div class="x-spread"><div>
    <div class="x-cosmos x-journey"><div class="x-kicker">AGENT　/　离线证据回放</div>
     ${sky(path('M96 151 C195 151 190 82 320 82',0,count>1)+path('M320 82 C456 82 442 151 544 151',1,count>2))}
@@ -3686,7 +3798,7 @@ function bonus(l,use,adapt){
    <p>534 组等预算配对中，12 组命中数相同、完整覆盖率不同。唯一一次反转出现在每条关系限读 3 窗、阈值 60% 时。两路各读 47 窗、占用 46 个工具槽。剔除 D29 后反转消失，仍有 7 组同命中数、不同覆盖率。</p>${to('compare/reversal','复现这组路径对照')}</div>
    <div class="x-pairs"><div><span>检索顺序</span><span>位置命中</span><span>多处关系齐全</span></div><div><span>链接优先 · 交替</span><b>25 / 31</b><b>3 / 6</b></div><div><span>作者优先 · 顺排</span><b>26 / 31</b><b>2 / 6</b></div></div></section>`;
  }
- const views={cases,trace,review,pool:poolView,eval:evaluation,report:Study.report,case:()=>CompTra.view(st),industry:()=>Study.industry(st),read:()=>Reading.view(st)};
+ const views={cases,trace,review,pool:poolView,eval:evaluation,report:Study.report,survey:()=>Survey.view(st),case:()=>CompTra.view(st),industry:()=>Study.industry(st),read:()=>Reading.view(st)};
  function draw(){
   $('#export').disabled=false;
   $('#x-body').innerHTML=views[tab]();
@@ -3703,7 +3815,7 @@ function bonus(l,use,adapt){
   if(tab==='pool'&&pool[Number(focus)])st.q=pool[Number(focus)][1];
   if(tab==='trace'&&[0,1,2].includes(Number(focus)))st.step=Number(focus);
   const el=$('#page');
- const extra={case:'CompTra 核查',industry:'产业与开源',pool:'检索清单',review:'复查记录'};
+ const extra={survey:'调研报告',case:'CompTra 核查',industry:'产业与开源',pool:'检索清单',review:'复查记录'};
  const showMore=Object.hasOwn(extra,tab);
  const tabLink=([k,t],i)=>`<a href="#impact/${k}" ${k===tab?'aria-current="page"':''}>${i===undefined?'':`<small>0${i+1}</small>`}${t}</a>`;
  el.innerHTML=`<div class="x-trails"><div class="x-tabs" aria-label="实证专题">${Object.entries(pages).map(tabLink).join('')}<a href="#impact/case" role="button" class="v-fold" aria-expanded="${showMore}" aria-controls="v-more" ${showMore?'aria-current="true"':''}>更多核查 ${showMore?'−':'＋'}</a></div><div class="v-index" id="v-more" ${showMore?'':'hidden'}>${Object.entries(extra).map(r=>tabLink(r)).join('')}</div><div id="x-body"></div></div>`;
@@ -3737,6 +3849,12 @@ function bonus(l,use,adapt){
    if(act==='filter')st.filter=v;
    if(act==='snapshot')st.second=v==='new';
    if(act==='metric')st.metric=v;
+   if(act==='survey')st.survey=v;
+   if(act==='preset'){
+    const [budget,drop]=v.split('-');
+    st=clean();st.budget=Number(budget);if(drop)st.off.add(drop);
+    st.step=follow().log.length-1;
+   }
    redraw(`${el.classList.contains('x-star')?'.x-star':''}[data-act="${act}"][data-value="${v}"]`);
   };
  }
@@ -3748,10 +3866,10 @@ function bonus(l,use,adapt){
   if(links[screen]){a.href='#impact/'+links[screen][0];a.textContent=links[screen][1]+' ↗'}
  }
  function search(q){
-  const picks=[['case','CompTra 核查 · F01 / F02 资源复用、多语适配、性能比较 · C11 SciFact 规则误判',''],['industry','Google Gemini 1.5 Pro 复现 MAPS · 产业与开源 Hugging Face 33 个仓库','G'],['report','课程报告 · 153 条线索，44 篇定位，27 篇新增 · Sagot / Martins / Ghanem / Witbrock',''],['read','动态选读 · 59 窗 / 68 窗，Su 幽默翻译 HDM 基线与结果 · Vatsal · 表 11',''],['cases/L','刘挺 · 哈工大 · CCF 会士团队怎样使用 MAPS','L'],['cases/N','澳门大学与 DeepTranx · NovelTrans 和 d-MAPS','N'],
+  const picks=[['survey','调研报告 · 附录 N · 幽默翻译 MAPS 基线与 HDM 比较 · 论文原文与身份依据',''],['case','CompTra 核查 · F01 / F02 资源复用、多语适配、性能比较 · C11 SciFact 规则误判',''],['industry','Google Gemini 1.5 Pro 复现 MAPS · 产业与开源 Hugging Face 33 个仓库','G'],['report','课程报告 · 153 条线索，44 篇定位，27 篇新增 · Sagot / Martins / Ghanem / Witbrock',''],['read','动态选读 · 59 窗 / 68 窗，Su 幽默翻译 HDM 基线与结果 · Vatsal · 表 11',''],['cases/L','刘挺 · 哈工大 · CCF 会士团队怎样使用 MAPS','L'],['cases/N','澳门大学与 DeepTranx · NovelTrans 和 d-MAPS','N'],
    ['trace','混合微调 · 从 2020 综述追至 2017 年论文','DSP'],['eval','SciCite · 方法引用识别 F1 63.6% → 80.2%',''],['pool','检索清单 · 40 个去重标题',''],['review','15 个来源的版本复查与 13 项判断','GAJKBFHCQT']];
   const add=(dest,title,label)=>`<button data-go="impact/${dest}"><small>${label}</small>${E(title)}</button>`;
-  return picks.filter(([k,title,prefix])=>!q?['trace','report','case'].includes(k):[title,...Array.from(prefix).map(k=>sources[k].join(' ')),...Object.keys(anchors).filter(id=>prefix.includes(id[0]))].join(' ').toLowerCase().includes(q)).map(([k,t])=>add(k,t,'实证追踪')).join('')+
+  return picks.filter(([k,title,prefix])=>!q?['trace','report','survey','case'].includes(k):[title,...Array.from(prefix).map(k=>sources[k].join(' ')),...Object.keys(anchors).filter(id=>prefix.includes(id[0]))].join(' ').toLowerCase().includes(q)).map(([k,t])=>add(k,t,'实证追踪')).join('')+
    (q?pool.map(([t,title,y,url,p,h],i)=>[title,y,url,h].join(' ').toLowerCase().includes(q)?add('pool/'+i,title,'待核标题 · '+id(t)):'').join(''):'');
  }
  return {render,reset,bridge,search};
@@ -3784,7 +3902,7 @@ function render(focus){
  $('#heading').textContent=pages[section][0];$('#sub').textContent=pages[section][1];
  $('.actions').classList.toggle('hide',section==='files');$('#export').disabled=false;$('#export').removeAttribute('title');
  if(section==='home'){ $('#page').replaceChildren();return }
- ({impact:Impact.render,graph:atlas,compare,evidence:indexPage,select:choice,stability,files:LibraryV11.render})[section]();
+ ({impact:Impact.render,graph:atlas,compare,evidence:indexPage,select:choice,stability,files:LibraryV12.render})[section]();
  Impact.bridge(section);
  enhance(section);
  if(focus)document.getElementById(focus)?.focus({preventScroll:true});
