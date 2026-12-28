@@ -118,15 +118,6 @@ body[data-screen=agent] .sectiontitle{padding:0 0 19px;gap:17px;display:flex;jus
 #page .barrow span:nth-child(2){height:12px;background:#e0eef6;border-radius:2px;overflow:hidden}
 #page .barrow i{display:block;background:linear-gradient(90deg,#1b559c,#00a698);height:100%}
 #page .barrow b{text-align:right}
-#page .graphFrame{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);background:linear-gradient(128deg,#061a3e,#0f3860 66%,#064b5e);border-radius:12px;overflow:hidden;color:#e5f3ff;margin:11px 0 15px}
-#page .graphFrame svg{display:block;width:100%;margin:auto;max-height:655px}
-#page .graphFrame .paperInfo{padding:clamp(18px,2.4vw,36px);display:flex;flex-direction:column;justify-content:center;gap:12px;background:#03234645;border-left:1px solid #ffffff27}
-#page .graphFrame h2,#page .graphFrame h3,#page .graphFrame .quoteLine{color:#fff}
-#page .graphFrame .eyebrow,#page .graphFrame a:not(.go){color:#93f4df}
-#page .graphFrame text{font:15px 'Microsoft YaHei',sans-serif;fill:#e6f8ff}
-#page .graphFrame text.name{font-size:20px;font-weight:600}
-#page .graphFrame text.index{font-size:11px;fill:#a6cded}
-#page .graphFrame .dot:hover circle,#page .graphFrame .dot:focus circle{stroke:white;stroke-width:3px}
 #page .navend{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0 0}
 #page .warn{color:#913a24}
 #page .nick{font-size:12px;letter-spacing:.02em;color:#53738a}
@@ -148,8 +139,6 @@ body[data-screen=agent] .sectiontitle{padding:0 0 19px;gap:17px;display:flex;jus
  body[data-screen=agent] #inset{width:91vw}
  #page .links{gap:8px 20px}
  #page .links a{padding-bottom:9px;font-size:14px}
- #page .graphFrame{grid-template-columns:1fr}
- #page .graphFrame .paperInfo{border:0;border-top:1px solid #ffffff33}
  #page .spread{grid-template-columns:1fr}
  #page .citationSheet{min-height:0}
  #page .citationSheet,#page .deliberation{padding:22px;gap:13px}
@@ -196,9 +185,7 @@ body[data-screen=agent] .sectiontitle{padding:0 0 19px;gap:17px;display:flex;jus
  #page .paperTable{margin:10px 0}
  #page .ruling p{font-size:14px}
  #page .lineup select:not(#pickPaper){width:100%}
- #page .graphFrame .paperInfo{gap:8px}
  #page .intro{font-family:"Microsoft YaHei",sans-serif;font-size:15px}
- #page .graphFrame svg{min-height:252px}
  #page .barrow{grid-template-columns:80px 1fr 45px}
 }
 @media(prefers-reduced-motion:reduce){#page *{transition:none!important}}

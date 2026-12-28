@@ -1,6 +1,6 @@
 # ScholarInsight 引用核查网页版
 
-[从推理训练案例开始](https://yuen-feng0216.github.io/ScholarInsight/?v=20261228#agent)　·　[五组对照](https://yuen-feng0216.github.io/ScholarInsight/?v=20261228#agent/compare)　·　[调查结论](https://yuen-feng0216.github.io/ScholarInsight/?v=20261228#agent/report)
+[从推理训练案例开始](../index.html#agent)　·　[五组对照](../index.html#agent/compare)　·　[实验核查](../index.html#agent/validation)　·　[调查结论](../index.html#agent/report)
 
 这是已完成实验的交互回放。网页展示交大 API 的 deepseek-chat 请求与答复，浏览器不发送推理请求，也不接收密钥。候选正文在补读前没有交给模型。
 
@@ -26,14 +26,10 @@ python -B -X utf8 lab/build_evidence.py /path/to/ScholarInsight_API
 python -B -X utf8 lab/build_evidence.py /path/to/ScholarInsight_API --output check-evidence.js
 ~~~
 
-## 公网回归检查
+## 本地回归检查
 
-可选测试需要 Python Playwright 与 Chromium。默认目标是上面的 GitHub Pages 网址。已有 Chrome 时，可在最后一条命令后附加 --chrome 和可执行文件路径。运行时只重放公开网页上的归档记录。
+本次预览的测试入口是预览目录中的 `审查记录/regress.py`。它在本机临时启动 HTTP 服务，并调用测试模块检查本地页面。直接运行 test_site.py 会使用旧版公网网址。
 
-~~~sh
-python -m pip install playwright
-python -m playwright install chromium
-python -B -X utf8 lab/test_site.py
-~~~
+实验核查中的前后对照和专项补查中的证据撤回都来自材料包。使用预览目录里的 HTML 快捷入口，可以同时查看站点外的本地答辩文件和证据截图。
 
 网页不打包整篇 PDF。展示的英文短引来自各论文页面注明的版本和作者，链接保留来源与许可。摘录自动截短和标重点，原始读窗单独列出。打开论文或机构链接需能访问相应站点。

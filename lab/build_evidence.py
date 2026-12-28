@@ -107,6 +107,8 @@ def pack(root):
             "windows": {},
             "modes": {},
         }
+    for row in rows(main / "逐篇核查.csv"):
+        bydoc[row["编号"]]["review_status"] = row["未决"]
     for l in rows(sel / "施引队列/windows.csv"):
         p = bydoc[l["论文"]]
         txt = l["摘录"]
@@ -251,8 +253,12 @@ def pack(root):
                 "title": l["题名"],
                 "year": l["年份"],
                 "doi": l["DOI"],
-                "url": (
-                    "https://arxiv.org/pdf/" + l["版本"] if l["版本"] else l["链接"]
+                # The queue's version can be the description "publisher or
+                # unversioned". Prefer the link of the archived document.
+                "url": bydoc[l["编号"]]["url"] if l["编号"] in bydoc else (
+                    "https://arxiv.org/pdf/" + l["版本"]
+                    if re.fullmatch(r"\d{4}\.\d{4,5}(?:v\d+)?", l["版本"])
+                    else l["链接"]
                 ),
             }
         )
@@ -319,7 +325,19 @@ def pack(root):
         for v in rows(d / "10_社区与人工核验/数据卡核查.csv")
     ]
     book = load(diag / "规则与模型分工.json")
+    flags = rows(diag / "外部分类器线索.csv")
+    flagged = [r for r in flags if r["越过原阈值"] == "True"]
+    follow_up = sorted({r["施引编号"] for r in flagged if r["该篇已认定采用"] == "False"})
+    check(set(follow_up) <= set(bydoc), "follow-up papers")
+    check(not any(re.search(r"\s", r["url"]) for r in scope_rows), "invalid queue URL")
+    trace = load(diag / "独立定向复查.json")
+    trials = trace["trials"]
+    check([x["document_budget"] for x in trace["budget"]] == [1, 2, 3], "trace budgets")
+    check(trace["budget"][2] == trials["完整"]["trace"], "full trace")
     payload = {
+        "attribution": trace["budget"] + [trials["撤去"+k]["trace"] for k in ("S3", "P1")],
+        "bylineTrials": [trials[k]["cases"] for k in ("完整", "撤去F1", "撤去L3")],
+        "followUp": {"tested":len(flags), "flagged":len(flagged), "ids":follow_up},
         "model": ledger["model"],
         "cost": ledger["totals"],
         "scheduled": len(load(src / "01_完整轨迹/progress.json")),

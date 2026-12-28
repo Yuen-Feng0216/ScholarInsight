@@ -821,7 +821,10 @@ html.starlit :is(#mast,.landing-inner,.landing-foot,#beacons,#copy,.skip){pointe
 
 .beacon{will-change:transform}
 </style>
-<link rel="stylesheet" href="./lab/agent.css?edition=sjtu28">
+<link rel="stylesheet" href="./lab/agent.css?edition=review2">
+<link rel="stylesheet" href="./lab/atlas.css?edition=review2">
+<link rel="stylesheet" href="./lab/research.css?edition=review2">
+<link rel="stylesheet" href="./lab/polish.css?edition=review2">
 </head>
 <body data-screen="home">
 <div id="overture" hidden>
@@ -844,9 +847,9 @@ html.starlit :is(#mast,.landing-inner,.landing-foot,#beacons,#copy,.skip){pointe
 <video hidden muted playsinline preload="none" aria-hidden="true" id="skyFilm" disablepictureinpicture></video>
 <div class="rail landing-inner">
 <div id="copy">
-<div class="overline">上海交通大学　 /　 王瑞</div>
+<div class="overline">上海交通大学　 /　 王瑞　 ·　 学术影响力查证</div>
 <h1>Scholar<em>Insight</em></h1>
-<p>论文提到了 MAPS，作者真的用过它吗？</p>
+<p>38 篇论文引用了 MAPS，哪 3 篇把它用进了实验？</p>
 <div class="heroActions"><a href="#agent" class="enter">回放引文核查 <svg viewBox="0 0 26 24"><path d="M2 12H23M15 4L23 12 15 20"/></svg></a><a href="#graph" class="alternate">探索知识图谱 <span>↗</span></a></div>
 </div></div>
 <div id="beacons">
@@ -866,9 +869,9 @@ html.starlit :is(#mast,.landing-inner,.landing-foot,#beacons,#copy,.skip){pointe
 <button id="motion" aria-pressed="false" title="暂停动效"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>暂停动效</span></button>
 </div></div></div>
 <div id="inset" class="rail">
-<div class="sectiontitle"><div class="identity"><h1 id="heading"></h1><small id="sub"></small></div><div class="actions"><a id="impactLink" hidden></a><button id="reset">恢复默认</button><button id="export" class="solid">导出当前表 ↓</button></div></div>
+<div class="sectiontitle"><div class="identity"><h1 id="heading"></h1><small id="sub"></small></div><div class="actions"><a id="impactLink" hidden></a><button id="reset">恢复默认</button><button id="export" class="solid">导出 CSV ↓</button></div></div>
 <div id="page"><p role="status">正在读取调查记录…</p></div>
-<footer>ScholarInsight　 /　 学者洞察 <span>自然语言处理课程设计　·　2026</span></footer>
+<footer>ScholarInsight　 /　 学者洞察 <span>上海交通大学　 ·　 自然语言处理课程设计　 ·　 2026</span></footer>
 </div></main>
 
 <dialog id="quick" aria-label="搜索研究资料"><form method="dialog"><button class="close" aria-label="关闭">×</button></form><label for="query">搜索研究资料</label><input id="query" type="search" placeholder="输入题名、作者、关键词或论文编号" autocomplete="off"><div id="results"></div></dialog>
@@ -2011,14 +2014,15 @@ function motionMode(){
  $('#anim').title=motion.title;$('#anim').setAttribute('aria-label',motion.title);
  $('#anim path').setAttribute('d',paused?'M7 5L18 12 7 19Z':'M4 9V15 M9 5V19 M14 3V21 M19 8V16');
  const fb=$('#freeze');if(fb){fb.textContent=paused?'▷':'Ⅱ';fb.setAttribute('aria-label',paused?'启动图谱动效':'暂停图谱动效')}
- scene.resume();wings.sync()
+ scene.resume();wings.sync();document.dispatchEvent(new Event('atlas-motion'))
 }
 $("#anim").onclick=motion.onclick=()=>{paused=!paused;motionMode()};
 motionMode();
 
 </script>
-<script src="./lab/evidence.js?edition=sjtu28"></script>
-<script src="./lab/agent.js?edition=sjtu28"></script>
+<script src="./lab/evidence.js?edition=review2"></script>
+<script src="./lab/atlas.js?edition=review2"></script>
+<script src="./lab/agent.js?edition=review2"></script>
 <script>
 if(!document.querySelector('#nav a')&&!document.querySelector('#page [role=alert]')){
  document.documentElement.classList.remove('starlit');
