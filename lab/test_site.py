@@ -7,7 +7,7 @@ import re
 
 from playwright.sync_api import sync_playwright
 
-DEFAULT = "https://yuen-feng0216.github.io/ScholarInsight/?v=20261228"
+DEFAULT = "https://yuen-feng0216.github.io/ScholarInsight/"
 # Replaying hash changes inline also exercises every saved decision without
 # waiting on the network or making any new model calls.
 COVER = r"""() => {
@@ -131,7 +131,18 @@ def exercise(browser, base, test_all=True):
         "agent/replay/%zz/99/D",
     ):
         visit(route)
+    visit("agent/compare")
+    marker_header = "用于判断的引文标记数"
+    assert p.get_by_role("columnheader", name=marker_header, exact=True).count() == 1
+    with p.expect_download() as download:
+        p.locator("#export").click()
+    with download.value.path().open(encoding="utf-8-sig", newline="") as f:
+        comparison = list(csv.DictReader(f))
+    assert [int(row[marker_header]) for row in comparison] == [3, 4, 6, 4, 5]
+
     visit("agent/selection")
+    # S4 sums unrounded annual citation rates before rounding the pair.
+    assert p.evaluate("window.ScholarEvidence.pair.priorities[5]") == round(185 / 7 + 299 / 3, 4)
     for value, num in (("47", 47), ("30", 30)):
         p.locator("#filter").select_option(value)
         assert p.locator("#grid tbody tr").count() == num
@@ -164,6 +175,18 @@ def exercise(browser, base, test_all=True):
     p.locator(".pillsChoice a").last.click()
     p.wait_for_function("()=>document.querySelectorAll('.dot').length===6")
     visit("impact")
+    heading = p.locator("article:has(#bylineResult) h3")
+    findings = p.locator("#bylineResult p")
+    for index, usage, identity in (
+        (0, "团队在重排序实验中使用了", "刘挺参与了这项使用 MAPS 的研究"),
+        (1, "团队在重排序实验中使用了", "不把采用结论与会士身份合并"),
+        (2, "尚无足够的直接使用证据", "不把采用结论与会士身份合并"),
+        (0, "团队在重排序实验中使用了", "刘挺参与了这项使用 MAPS 的研究"),
+    ):
+        p.locator(f'button[data-byline="{index}"]').click()
+        assert heading.inner_text().endswith("？")
+        assert usage in findings.nth(0).inner_text()
+        assert identity in findings.nth(1).inner_text()
     for i in range(5):
         p.locator("#withdrawItem").select_option(str(i))
         before = p.locator("#verdict").inner_text()

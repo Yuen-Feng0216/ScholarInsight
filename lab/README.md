@@ -19,7 +19,7 @@ S4 的代表作筛选与阅读阶段分开统计。44 篇、136 个候选窗、�
 
 ## 核验网页数据
 
-使用 Python 3.11 或更新版本。在站点根目录执行下列命令，将示例目录改为课程代码压缩包解压后的 ScholarInsight_API 根目录。第一条使用标准库逐项复查记录及网页数据文件。第二条可选，只写入尚不存在的路径。
+使用 Python 3.11 或更新版本。在站点根目录执行下列命令，将示例目录改为精度修正版代码压缩包解压后的 ScholarInsight_API 根目录。第一条使用标准库逐项复查记录及网页数据文件。第二条可选，只写入尚不存在的路径。
 
 ~~~sh
 python -B -X utf8 lab/build_evidence.py /path/to/ScholarInsight_API
@@ -28,8 +28,14 @@ python -B -X utf8 lab/build_evidence.py /path/to/ScholarInsight_API --output che
 
 ## 本地回归检查
 
-本次预览的测试入口是预览目录中的 `审查记录/regress.py`。它在本机临时启动 HTTP 服务，并调用测试模块检查本地页面。直接运行 test_site.py 会使用旧版公网网址。
+安装 Playwright 和 Chromium 后，从仓库根目录运行下列命令。默认检查已发布的网站，包括 445 步回放、S4 年均被引合计、引文标记统计与 CSV 表头，以及撤去和恢复证据时的结论。
 
-实验核查中的前后对照和专项补查中的证据撤回都来自材料包。使用预览目录里的 HTML 快捷入口，可以同时查看站点外的本地答辩文件和证据截图。
+~~~sh
+python -m pip install playwright
+python -m playwright install chromium
+python -B -X utf8 lab/test_site.py
+~~~
+
+检查本地改动时，可在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，再在另一终端执行 `python -B -X utf8 lab/test_site.py --url http://127.0.0.1:8000/`。测试只回放已保存的实验记录，无需交大 API 密钥。
 
 网页不打包整篇 PDF。展示的英文短引来自各论文页面注明的版本和作者，链接保留来源与许可。摘录自动截短和标重点，原始读窗单独列出。打开论文或机构链接需能访问相应站点。

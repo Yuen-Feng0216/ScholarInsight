@@ -156,7 +156,7 @@ function replay(id,m,ix){
 }
 
 function compare(id){
- const p=papers[validKey(papers,id,picked[0])],stat=data.summary.stats,head=['阅读策略','阅读量','读到标记','用于判断','判为采用','请求','Token'];
+ const p=papers[validKey(papers,id,picked[0])],stat=data.summary.stats,head=['阅读策略','阅读量','读到标记','用于判断的引文标记数','判为采用','请求','Token'];
  const nums=m=>{const x=stat[m+'.decision'];return [m+'　'+sNames[m],x.read,x.marked_read+' / '+x.markers,x.marked_used,x.retained_use,x.requests,x.tokens]};
  const result=m=>stat[m+'.decision'], d=result('D'), e=result('E'), {cohort,requests}=data.summary;
  const {path_changes:paths,label_changes:changes,B,no_consultation:off,E}=data.roles;
@@ -191,7 +191,7 @@ function compare(id){
    <table aria-label="选中论文逐窗回放"><thead><tr>${['模式','实际路径 · 点选窗口回放','停止时判断','请求 / 次','Token','停止条件'].map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${modes.map(route).join('')}</tbody></table>
  </div>
  <div class="cx-off"><b>本篇 · E 组关闭模型</b><span>${p.off.path.map(w=>esc(w)+' (p.'+p.windows[w].page+')').join(' → ')}　·　${esc(labels(p.off.claims))}。${paths.includes(p.id)?'启用模型后阅读位置发生变化。':'阅读位置没有变化。'}${changes.includes(p.id)?'停止时的判断类别也发生变化。':''}</span></div>`+
- reviewStrip()+box('全组统计 · 阅读停止时',note('每篇最多读三窗。A 从页码最早处开始，B 至 E 从相同的首窗开始。C 组判为采用的 5 篇中，2 篇也获 E 组保留。下表统计停止时的判断，标记数衡量位置覆盖。')+
+ reviewStrip()+box('全组统计 · 阅读停止时',note('每篇最多读三窗。A 从页码最早处开始，B 至 E 从相同的首窗开始。C 组判为采用的 5 篇中，2 篇也获 E 组保留。阅读量按窗口计，读到和用于判断的引文标记按位置计，采用按论文计。标记覆盖率不能衡量语义准确率。')+
  tab(head,modes.map(m=>nums(m).map((x,i)=>i===6?fmt(x):x)),4)+
  note(`相同请求复用同一次答复。五组共 ${fmt(requests.decisions)} 次涉及模型的阅读决策，去重后有 ${fmt(requests.distinct_requests)} 个请求，共 ${fmt(requests.total_tokens)} Token，不含代表作筛选。`))+
  details('查看每组的分工',modes.map(m=>`<p><b>${m}　${sNames[m]}</b>　${sDescr[m]}</p>`).join(''))+
@@ -479,7 +479,7 @@ function impact(caseIndex){
  ${switches('budget',['只读施引论文','加读综述','三篇完整','撤去书目 [20]','撤去原作提出句'],2,'追查范围与撤回条件')}
  <ol id="traceRoute" class="trail" aria-label="混合微调的三篇论文追查路径"></ol>
  <div id="traceResult" aria-live="polite"></div>`+
- box('谁用过 MAPS？谁在原方法上做了扩展？',`<div class="leaf casePair"><article class="level"><h3>刘挺参与的团队用 MAPS 候选译文做重排序</h3>
+ box('谁用过 MAPS？谁在原方法上做了扩展？',`<div class="leaf casePair"><article class="level"><h3>刘挺参与的团队是否使用了 MAPS 候选译文进行重排序？</h3>
  <p>将论文中的 He 等人与书目题名对应，再核对共同署名、哈工大教师主页和中国计算机学会会士名单。</p>
  ${switches('byline',['材料齐全','撤去会士名单','撤去实验原句'],0,'使用与身份核对')}
  <div id="bylineResult" aria-live="polite"></div>
