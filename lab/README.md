@@ -17,12 +17,17 @@ S4 的代表作筛选与阅读阶段分开统计。44 篇、136 个候选窗、�
 
 位置覆盖、响应格式和规则复查均不能替代双人独立语义核验。三篇采用对应两组署名，不据此断言个人态度或总体准确率。专项追查、代码、数据卡和社交传播是单独的证据范围。
 
+## 自动补查
+
+[查看主实验之外的复查](../index.html#agent/validation/followup)。M250511665 在原三窗之外补读第 9 页的 06 窗，识别出正向措辞。E 组同窗复核仍为 86 窗、7 篇含核心判断。事后补读的对照为 87 窗、8 篇含核心判断，两者都只有 3 篇实际采用。M250401919 的第 16 页仅补强已有判断。补查栏单独提供两张 CSV，未修改原轨迹和各页的主实验导出。
+
 ## 核验网页数据
 
-使用 Python 3.11 或更新版本。在站点根目录执行下列命令，将示例目录改为精度修正版代码压缩包解压后的 ScholarInsight_API 根目录。第一条使用标准库逐项复查记录及网页数据文件。第二条可选，只写入尚不存在的路径。
+使用 Python 3.11 或更新版本。在站点根目录执行下列命令，将示例目录改为包含 02_系统输出与证据、03_代码与运行说明 的交付根目录。前两条仅使用标准库，分别核查主实验和补查数据。补查需要含自动补查的交付版。第三条可选，只写入尚不存在的路径。
 
 ~~~sh
 python -B -X utf8 lab/build_evidence.py /path/to/ScholarInsight_API
+python -B -X utf8 lab/build_supplement.py /path/to/ScholarInsight_API
 python -B -X utf8 lab/build_evidence.py /path/to/ScholarInsight_API --output check-evidence.js
 ~~~
 

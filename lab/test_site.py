@@ -140,6 +140,30 @@ def exercise(browser, base, test_all=True):
         comparison = list(csv.DictReader(f))
     assert [int(row[marker_header]) for row in comparison] == [3, 4, 6, 4, 5]
 
+    # A fourth window is a post-hoc check, never a primary observation.
+    assert p.locator("#supplement").count() == 0
+    visit("agent/report")
+    assert p.locator("#supplement:not([open])").count() == 1
+    visit("agent/replay/M250511665/3/E")
+    p.locator(".si-fup-link").click()
+    p.wait_for_selector("#supplement[open]")
+    rows = p.locator("#supplement tbody tr")
+    assert rows.count() == 8
+    assert rows.nth(1).locator("td").all_text_contents() == ["同窗复核", "86", "54", "7", "7", "1", "3"]
+    assert rows.nth(5).locator("td").all_text_contents() == ["另补 06", "87", "54", "8", "8", "2", "3"]
+    assert p.locator("#supplement a[download]").count() == 2
+    for filename, count in (("阅读策略对照.csv", 8), ("同页后文补证.csv", 2)):
+        with p.expect_download() as download:
+            p.locator(f'#supplement a[download="{filename}"]').click()
+        assert download.value.suggested_filename == filename
+        with download.value.path().open(encoding="utf-8-sig", newline="") as f:
+            assert len(list(csv.DictReader(f))) == count
+    visit("agent/papers")
+    assert p.locator(".si-fup-link").count() == 2
+    visit("graph/M250401919")
+    assert p.locator(".si-fup-link").count() == 1
+    visit("graph/M251011919")
+    assert p.locator(".si-fup-link").count() == 0
     visit("agent/selection")
     # S4 sums unrounded annual citation rates before rounding the pair.
     assert p.evaluate("window.ScholarEvidence.pair.priorities[5]") == round(185 / 7 + 299 / 3, 4)

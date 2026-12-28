@@ -1,7 +1,7 @@
 'use strict';
 /* The two independent citation clusters are laid out for the classroom screen.
    Every node is backed by a paper or an observed E step. No inferred edges. */
-function createCitationAtlas({data,ranked,entry,names,kinds,hero,after,quoted,esc,link,go,pick,plink,saveRows,labels,last,versionName}) {
+function createCitationAtlas({supplementLink=()=>'',data,ranked,entry,names,kinds,hero,after,quoted,esc,link,go,pick,plink,saveRows,labels,last,versionName}) {
  const paper=data.bydoc, controller=new AbortController(),opts={signal:controller.signal};
  const hubs={maps:data.selected.find(x=>x.work==='W4392616472'),survey:data.selected.find(x=>x.work==='W3049491733')};
  const group=p=>p.core.U?'use':Object.keys(p.core).length?'core':Object.keys(p.more).length?'intro':'pending';
@@ -62,7 +62,7 @@ function createCitationAtlas({data,ranked,entry,names,kinds,hero,after,quoted,es
   info.innerHTML=`<div class="atlas-pick"><span>施引论文　${String(n+1).padStart(2,'0')} / ${visible.length}</span>${pick(p.id)}</div>
     <h2>${esc(p.title)}</h2><div class="byline">${esc(authors)}</div>
     <div class="atlas-source">${link(hubs[p.target].site,names[p.target])} <span>·</span> ${link(p.url+'#page='+p.ref,'书目 p.'+p.ref)}</div>
-    <div class="atlas-conclusion"><div><strong title="${esc(after(p))}">${esc(category(p))}</strong><span>${gained(p)?'停止时暂缓 → 复查补回':'E 组 · 同窗复查'}</span></div><p class="paraphrase">${esc(scope(p))}</p></div>
+    <div class="atlas-conclusion"><div><strong title="${esc(after(p))}">${esc(category(p))}</strong><span>${gained(p)?'停止时暂缓 → 复查补回':'E 组 · 同窗复查'}</span></div><p class="paraphrase">${esc(scope(p))}</p>${supplementLink(p)}</div>
     <div class="jump" aria-label="已读窗口">${steps(p).map((v,i)=>`<button type="button" data-step="${i}" aria-pressed="${i===ix}" aria-label="第 ${i+1} 步，第 ${p.windows[v.read].page} 页，窗口 ${v.read}">${v.read} <em>p.${p.windows[v.read].page}</em></button>`).join('')}</div>
     <div class="atlas-fragment">${hasQuote?quoted(p,s.read):`<p class="rv-window"><b>${esc(kinds[w.kind]||'原文定位')}　·　第 ${w.page} 页</b><br>${p.modes.E.engine==='sjtu-cues'?'模型输入为句内线索。':'本篇由规则完成核查。'}${hero[p.id+'/'+s.read]&&p.id!=='S210406951'?'<span>'+esc(hero[p.id+'/'+s.read][1])+'</span>':'可从下方链接查阅原句。'}</p>`}</div>
     <div class="atlas-ref">${link(p.url+'#page='+w.page,'原文第 '+w.page+' 页')}${link(p.where||p.url,versionName(p))}${hasQuote?link(p.license,'CC BY 4.0'):''}</div>

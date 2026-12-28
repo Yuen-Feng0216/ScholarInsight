@@ -128,7 +128,7 @@ function replay(id,m,ix){
  ${s.declared!==s.actual?'<p class="warn">模型自报的变化与前后标签不一致。保留原答，判断变化按实际标签计算。</p>':''}
  ${details('系统提示词与请求摘要',pre(data.systems[c.system])+`<p>请求时间　${esc(c.at)}</p><p>请求键　<code>${s.key}</code></p><p>响应摘要　<code>${c.digest}</code></p>`)}`):details('查看本步的规则与候选',note(s.reason)+tab(['选项','候选位置','类型'],Object.entries(s.options).map(([a,k])=>[a,where(p,k),kinds[p.windows[k].kind]||esc(p.windows[k].kind)])));
  const bylineReady=m==='E'&&p.lookup&&(p.lookup==='same_reads'?end:n>=p.when);
- const refs=(end&&m==='E'?`<div class="stopPair"><span>停止时 <b>${esc(labels(s.claims))}</b></span><i>→</i><span>同窗复查 <b>${esc(after(p))}</b></span>${go('#agent/validation','查看复查依据 ↗')}</div>`:'')+
+ const refs=(end&&m==='E'?`<div class="stopPair"><span>停止时 <b>${esc(labels(s.claims))}</b></span><i>→</i><span>同窗复查 <b>${esc(after(p))}</b></span>${go('#agent/validation','查看复查依据 ↗')}${supplementLink(p)}</div>`:'')+
  (bylineReady?details('署名回查　<small>'+(p.lookup==='same_reads'?'同窗复查时触发':'第 '+p.when+' 步触发')+'</small>',
  `<p>${link(p.url+'#page=1','论文首页')}　${esc(p.authors.join('、'))}</p>${lookup(p)}`,p.profiles.length>0):'');
  page.innerHTML=`<div class="lineup">
@@ -204,6 +204,42 @@ function compare(id){
 }
 
 const reviewPapers=()=>ranked.filter(p=>tagged(p.core)&&!tagged(last(p.modes.E).claims));
+// A separate, offline diagnostic. Never append a synthetic observation to a saved run.
+const sup=window.ScholarSupplement;
+function supplementLink(p,brief=false){
+ if(!sup||!Object.hasOwn(sup.pages,p.id))return '';
+ const hint=p.id===sup.case?'补读后发现正向措辞':'补查佐证策略评价';
+ return `<a class="si-fup-link" href="#agent/validation/followup" title="${hint}">${brief?'另见补查':hint} ↗</a>`
+}
+function supplementPanel(){
+ if(!sup)return '';
+ const p=papers[sup.case],other=papers.M250401919;
+ const origin=sup.table[1],amended=sup.table[5];
+ const cite=(doc,pg,text)=>link(doc.url+'#page='+pg,text);
+ const dl=Object.entries(sup.files).map(([name,bytes])=>`<a download="${esc(name)}" href="data:text/csv;base64,${bytes}">${esc(name.slice(0,-4))} CSV ↓</a>`).join('');
+ const table=sup.table.map(r=>r.map(esc));
+ return `<details class="si-fup" id="supplement" ${location.hash==='#agent/validation/followup'?'open':''}>
+  <summary><span class="si-fup-sign">主实验外 · 自动补查</span><b>多读一窗，核心判断从 ${origin[4]} 篇增至 ${amended[4]} 篇</b><span class="si-fup-keep">采用仍为 ${amended[6]} 篇</span><span class="si-fup-action"></span></summary>
+  <div class="si-fup-body">
+   <div class="si-fup-cols">
+    <section><h3>第 9 页还有一句对 MAPS 的评价</h3>
+     <p>多语提示综述（${esc(p.id)}）的 02 窗把 MAPS 归于 He 等人。E 组随后读到第 14 页，三窗用完时暂缓判断。同窗复核只确认了方法介绍。</p>
+     <p>事后保留原路径，再读第 9 页的 06 窗。综述肯定了 MAPS 的翻译效果。撤去 02 或 06，正向判断都会消失。该段没有证明综述团队亲自采用了方法。</p>
+     <div>${go(plink(p,'E',p.modes.E.steps.length),'回放原三窗 →')} ${cite(p,sup.pages[p.id],'第 9 页 §2.22')} ${cite(p,p.ref,'第 '+p.ref+' 页书目')}</div>
+    </section>
+    <section><h3>为什么单独统计这次补读？</h3>
+     <p>这条规则根据已读引文，优先检查同页最后一个相关简称窗口。44 篇中仅这篇触发，总阅读量从 ${origin[1]} 窗增至 ${amended[1]} 窗。没有新增模型请求，主实验及页顶 CSV 保持原值。</p>
+     <p>另一篇综述（${esc(other.id)}）第 16 页的后文补强了第 14 页已有的策略评价。该句在候选窗外，不重复计篇。</p>
+     <div>${cite(other,14,'第 14 页原判断')} ${cite(other,sup.pages[other.id],'第 16 页补证')}</div>
+    </section>
+   </div>
+   <h3>同一批论文，阅读条件不同</h3>
+   ${tab(['阅读条件','总读窗','命中标记数','用作核心依据的标记数','核心篇数','正向措辞篇数','实际采用篇数'],table,5)}
+   <p class="si-fup-note">各行分别统计。核心篇数含 1 篇简称冲突，各标签可重叠。原有 5 处参照来自 4 篇论文，E 读到 5 处，停止时使用 4 处，同窗复核后使用 5 处。</p>
+   <p class="si-fup-note">另核对 69 处显式引文，65 处按前后文匹配，4 处按表格数值匹配。该补查依据已知案例设计，仅用于排查遗漏。位置命中不能替代语义准确率，独立人工核验尚未完成。</p>
+   <div class="si-fup-dl">${dl}</div>
+  </div></details>`
+}
 function reviewStrip(){
  const t=data.summary.stats,from=t['E.decision'],to=t['E.same_reads'];
  return `<section class="rv-bridge"><div class="rv-tally"><b>${from.retained}</b>⟶<b>${to.retained}</b><small>篇</small></div><div><h3>同窗复查补回两项判断，采用仍为 ${to.retained_use} 篇</h3><p>E 组复用已读的 ${to.read} 个窗口，补回策略评价与综述沿革。</p></div>${go('#graph/recovered','对照两篇论文 ↗')}${go('#agent/validation','查看实验核查 →')}</section>`
@@ -236,7 +272,7 @@ function validate(){
   $('#reviewWhy').textContent=final?'沿用已读窗口，复查分别找到了对提示策略的评价和综述版本的沿革。':'E 组保留 5 篇核心判断，D 组保留 4 篇。下面两篇在 E 组停止时暂缓判断。'
  };
  page.innerHTML=tabs(['compare','validation'],'validation')+`<header class="rv-title"><h2>读过同一段原文，复查改变了什么？</h2><p class="intro">五组从同一批 44 篇论文出发，每篇最多读 3 个窗口。切换阶段，查看 D、E 两组如何使用各自已经读过的证据。</p></header>`+plot+
- box('44 篇中，E 组在 '+e.model_papers+' 篇上调用了模型',`<div class="rv-grid"><div><div class="rv-band">${band.map(([k,n])=>`<span style="flex:${n}">${n}</span>`).join('')}</div><div class="rv-band-key">${band.map(([k,n])=>`<span>${k} ${n} 篇</span>`).join('')}</div><p>11 篇指定版本允许发送原文，另外 33 篇仅允许发送有序词类线索。17 篇全程由规则处理。</p></div><div><h3>每步都问模型，还是有疑问再问？</h3><p>D 组发起 ${d.requests} 次咨询，E 组 ${e.requests} 次。按组单独统计，E 组少用 ${d.requests-e.requests} 个请求、${fmt(d.tokens-e.tokens)} Token。两组各自读到 69 处显式引文中的 54 处。</p>${go('#agent/compare','对照五组阅读轨迹 →')}</div></div>`)+
+ supplementPanel()+box('44 篇中，E 组在 '+e.model_papers+' 篇上调用了模型',`<div class="rv-grid"><div><div class="rv-band">${band.map(([k,n])=>`<span style="flex:${n}">${n}</span>`).join('')}</div><div class="rv-band-key">${band.map(([k,n])=>`<span>${k} ${n} 篇</span>`).join('')}</div><p>11 篇指定版本允许发送原文，另外 33 篇仅允许发送有序词类线索。17 篇全程由规则处理。</p></div><div><h3>每步都问模型，还是有疑问再问？</h3><p>D 组发起 ${d.requests} 次咨询，E 组 ${e.requests} 次。按组单独统计，E 组少用 ${d.requests-e.requests} 个请求、${fmt(d.tokens-e.tokens)} Token。两组各自读到 69 处显式引文中的 54 处。</p>${go('#agent/compare','对照五组阅读轨迹 →')}</div></div>`)+
  details('输入对照　·　发原文和发线索，判断有何变化？',tab(['E 组输入范围','论文','阅读量','请求','采用判断','Token'],rows,2)+note('交大 deepseek-chat 只收到已读部分。原文子集包含在统一线索组中。限定同一批 11 篇论文，改发线索后读 25 窗、发 18 个请求、判定采用 1 篇。3 篇的阅读路径发生变化。'))+
  details('咨询与执行　·　57 次咨询中，有 5 次由规则改变动作',tab(['E 组动作','发生次数'],Object.entries(r).map(([k,v])=>[esc(k),v]))+note('候选或预算耗尽的 21 次停止属于强制结束。另有 8 步更改了判断标签，动作与标签的改动可能重叠。'))+
 
@@ -256,6 +292,13 @@ function validate(){
  <div class="callout"><b>语义核验仍待完成。</b> 采用、评价、扩展与身份对应仍有不确定性。这些数量统计的是系统判断。</div>`);
  page.querySelectorAll('[data-check]').forEach(btn=>btn.onclick=()=>setReview(btn.dataset.check));
  setReview('same_reads');
+ if(location.hash==='#agent/validation/followup')requestAnimationFrame(()=>{
+  const panel=$('#supplement');
+  if(panel?.open&&location.hash==='#agent/validation/followup'){
+   panel.querySelector('summary').focus({preventScroll:true});
+   panel.scrollIntoView({block:'start'})
+  }
+ });
  saveRows('实验核查_输入对照',['范围','论文','读窗','请求','采用','Token'],rows);
 }
 const opts=(id,arr,label)=>`<label>${label}<select id="${id}" aria-label="${label}">${arr.map(([k,v])=>choice(k,v,'all')).join('')}</select></label>`;
@@ -296,7 +339,7 @@ function listing(place,initial=''){
    if(pub)return [r.s2_pool_rank||'—',`<div class="shrink">${link('https://openalex.org/'+r.work_id,r.title)}<br><small>${esc(r.work_id)}</small></div>`,r.year||'—',r.citations??'—',r.annual?.toFixed(2)??'—',r.s2_pool_rank&&r.s2_pool_rank<=30?r.model_support:'—',decisions[r.decision]];
    if(pool)return [names[r.target],esc(r.title),r.year==='0'?'未知':r.year,state[r.status],r.id&&papers[r.id]?go(plink(papers[r.id]),'回放'):r.url?link(r.url,'论文'):r.doi?link('https://doi.org/'+r.doi,'DOI'):'—'];
    const a=r.modes.E;
-   return [`<div class="rowlink shrink">${go(plink(r),r.title)}<small>${r.id}　·　${names[r.target]}　${go('#graph/'+r.id,'图谱 ↗')}</small></div>`,routeName(a.engine),`<span class="miniPath">${a.steps.map((k,i)=>`<a href="${plink(r,'E',i+1)}" title="${where(r,k.read)}">${k.read}</a>`).join('')}</span>`,`<span class="resultKey ${r.core.U?'positive':tagged(r.core)?'further':tagged(r.more)?'related':'open'}">${esc(r.review_status.includes('并列引文')?'暂缓 · 合引待定':after(r))}</span>`,esc(r.profiles.map(x=>x.person).join('、')||(r.lookup?'未匹配':'—')),ext(r.url+'#page='+r.ref,'书目 '+r.ref)]
+   return [`<div class="rowlink shrink">${go(plink(r),r.title)}<small>${r.id}　·　${names[r.target]}　${go('#graph/'+r.id,'图谱 ↗')}${supplementLink(r,true)}</small></div>`,routeName(a.engine),`<span class="miniPath">${a.steps.map((k,i)=>`<a href="${plink(r,'E',i+1)}" title="${where(r,k.read)}">${k.read}</a>`).join('')}</span>`,`<span class="resultKey ${r.core.U?'positive':tagged(r.core)?'further':tagged(r.more)?'related':'open'}">${esc(r.review_status.includes('并列引文')?'暂缓 · 合引待定':after(r))}</span>`,esc(r.profiles.map(x=>x.person).join('、')||(r.lookup?'未匹配':'—')),ext(r.url+'#page='+r.ref,'书目 '+r.ref)]
   });
   $('#grid').innerHTML=tab(head,body);
   if(body.length>12){
@@ -344,7 +387,7 @@ function selection(work){
 }
 let atlas;
 function graph(id,step){
- if(!atlas)atlas=createCitationAtlas({data,ranked,entry,names,kinds,hero,after,quoted,esc,link,go,pick,plink,saveRows,labels,last,versionName});
+ if(!atlas)atlas=createCitationAtlas({supplementLink,data,ranked,entry,names,kinds,hero,after,quoted,esc,link,go,pick,plink,saveRows,labels,last,versionName});
  atlas.draw(id,step);
 }
 
@@ -411,7 +454,7 @@ function report(){
    </div>
    <div class="fx-history"><b>混合微调的出处</b><span>在主调查之外继续回查参考文献 [20]，方法的提出可追溯到 2017 年原作。</span>${go('#impact','回查原论文 →')}</div>
   </section>`+
- reviewStrip()+box('逐条核对判断与出处',tab(['目标','施引论文','复核结论','证据页','核对过的署名'],rows)+note('点选论文可定位到图谱中的证据窗口。同一篇可支持多项判断，比较结论仅限原论文任务。主调查未确认方法扩展。'))+
+ reviewStrip()+supplementPanel()+box('逐条核对判断与出处',tab(['目标','施引论文','复核结论','证据页','核对过的署名'],rows)+note('点选论文可定位到图谱中的证据窗口。同一篇可支持多项判断，比较结论仅限原论文任务。主调查未确认方法扩展。'))+
  box('证据触发的作者身份回查',`<p>按需组共触发 6 次署名回查，阅读过程中 4 次，同窗复查后 2 次。以下 3 篇能用存档中的公开资料交叉确认。研究团队参与的证据不足以说明个人态度。</p>`+core.filter(p=>p.profiles.length).map(p=>details(esc(p.profiles[0].person)+'　'+esc(entry[p.id]||p.id),link(p.url+'#page=1','论文首页')+lookup(p))).join(''))+
  box('调查范围和未决事项',`<p>索引日期 ${esc(data.snapshot)}。153 条候选中有 52 篇取得可解析全文，44 篇纳入主调查。上游检索、未取得全文、未读窗口和作者身份材料都会影响结论。全部为程序记录，未完成人工语义核验。</p>
  <p>选作 S4 与按需 E 合计 ${data.chain.sjtu} 个不同请求、${fmt(data.chain.total_tokens)} Token。E 读了 86 窗，覆盖 69 个可定位标记中的 54 个，复核未增加阅读。</p>`)+
