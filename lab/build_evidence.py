@@ -1,395 +1,409 @@
-"""Rebuild and verify the static evidence file with an unpacked course code archive.
-Only use the original, trusted package. No external API, model or PDF files required.
-"""
+"""Export a read-only dashboard from an extracted ScholarInsight_API package.
 
-from __future__ import annotations
+No HTTP requests, local models, cookies, raw PDF files or access keys are needed.
+Write mode accepts a new destination only. The default compares all exported bytes.
+"""
 
 import argparse
 import csv
 import hashlib
-import io
 import json
 import re
-import sys
+from collections import Counter
 from pathlib import Path
-from urllib.parse import urlsplit
 
 
-def read(p):
-    return p.read_text(encoding="utf-8-sig")
-
-
-def j(p):
+def load(p):
     return json.loads(p.read_bytes())
 
 
 def rows(p):
-    return list(csv.DictReader(io.StringIO(read(p))))
+    with p.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
 
 
-def js(v):
-    return json.dumps(v, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace(
-        "<", "\\u003c"
+def check(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def get(d, *ks):
+    return {k: d[k] for k in ks}
+
+
+def dumps(x):
+    return json.dumps(
+        x, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
     )
 
 
-def build(top):
-    if not __debug__:
-        raise SystemExit("Run without -O to keep archive verification enabled")
-    rr = top / "02_系统输出与证据/12_语义核查/results"
-    src = top / "03_代码与运行说明/03_源码与实验"
-    if not rr.is_dir() or not (src / "AGENT_LAB/corpus.py").is_file():
-        raise SystemExit("Supply the unpacked directory containing the 02 and 03 directories")
-    sys.dont_write_bytecode = True
-    sys.path.insert(0, str(src))
-    source = top / "02_系统输出与证据/11_混合智能体"
-    runs = source / "runs"
-    review = j(rr / "同窗复核日志.json")
-    people = j(rr / "身份回查.json")
-    pows = j(rr / "summary.json")
-    from AGENT_LAB.corpus import dataset
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
 
-    corpus = dataset()
-    study = ["indexed_local", "audit_mixed"]
-    mode = "ABCDE"
-    limit = ["M251011919", "M250709259", "M250304554", "S210406951"]
 
-    def short(s):
-        return s.rsplit("-", 1)[-1] if s and s != "STOP" else "STOP"
+def mark(i):
+    return i.rsplit("-", 1)[-1]
 
-    def claims(obj):
-        return {k: [short(i) for i in v] for k, v in obj.items()}
 
-    def link(s):
-        u = urlsplit(s)
-        assert u.scheme == "https" and not u.username and not u.password and not u.query, s
-        return s
+def basis(q):
+    return {k: list(map(mark, v)) for k, v in q.items()}
 
-    # Validate that the archived trial is the source of every displayed menu and decision.
-    per = {}
-    for st in study:
-        for m in mode:
-            rows0 = j(runs / f"reading/{st}/{m}/运行轨迹.json")
-            assert len(rows0) == 44
-            for row in rows0:
-                pid = row["id"]
-                assert row["read"] == [t["read"] for t in row["trace"]] and row["read"][1:] + [
-                    "STOP"
-                ] == [t["decision"] for t in row["trace"]]
-                per.setdefault(pid, {})[st + m] = row
-    papers = []
-    for pid, paper in corpus.items():
-        r = review[pid]
-        e = r["review"]
-        a = per[pid]["audit_mixedE"]
-        assert e["original"] == a["claims"] and e["read"] == a["read"]
-        assert paper["sha256"] == a["paper_hash"] and paper["source"] == a["source"]
-        people1 = people.get(pid) or {}
-        paper1 = {
-            "id": pid,
-            "t": paper["title"],
-            "work": pid[:1],
-            "url": link(paper["source"]),
-            "bib": paper["refpage"],
-            "eligible": bool(a["eligible"]),
-            "pages": {short(k): w["page"] for k, w in paper["windows"].items()},
-            "hash": paper["sha256"],
-            "core": claims(e["core"]),
-            "extra": claims(e["descriptions"]),
-            "issue": r["priority"],
-            "who": people1.get("verified", []),
-            "paths": [],
-        }
-        if people1.get("verified"):
-            pr = next(f for f in people1["profiles"] if f["verified"])
-            paper1["identity"] = [
-                people1["step"],
-                pr["person"],
-                pr["role"],
-                link(pr["sources"][0]["url"]),
-            ]
-        for st in study:
-            for m in mode:
-                z = per[pid][st + m]
-                count = z["cost"]
-                paper1["paths"].append(
-                    [
-                        list(map(short, z["read"])),
-                        list(z["claims"]),
-                        count["decisions"],
-                        count["total_tokens"],
-                        z["stop"],
-                        z["engine"],
-                    ]
-                )
-        papers.append(paper1)
-    papers.sort(
-        key=lambda r: (
-            limit.index(r["id"])
-            if r["id"] in limit
-            else 5
-            if r["core"]
-            else 6
-            if r["extra"]
-            else 7,
-            r["id"],
-        )
-    )
-    assert (
-        len(papers) == 44
-        and sum(len(p["pages"]) for p in papers) == 136
-        and sum("U" in p["core"] for p in papers) == 3
-    )
-    slices = {
-        "M251011919": [
-            "“Multi-Aspect Prompting and Selection” (MAPS; He et al., 2024), “Translating Step-by-Step” (SBYS; Briakou et al., 2024)",
-            "For instance, MAPS (He et al., 2024) prompts the LLM to analyze",
-            "We consider five modular prompting strategies: MAPS, SBYS, TEaR, Self-Refine and CompTra. As shown in Figure 4, C OTFT on traces based on MT prompting strategies outperforms IOFT.",
-        ],
-        "M250709259": ["competence [42, 15]", "MAPS [15]", "HDM outperforms all baselines"],
-        "M250304554": [
-            "He et al. (2024) proposed “Multi-Aspect Prompting and Selection” (MAPS)",
-            "MAPS (He et al., 2024), TEaR (Feng et al., 2024), SBYS (Briakou et al., 2024)",
-            "CompTra significantly outperforms all the strategies.",
-        ],
-        "S210406951": [
-            "later extended with some additional citations (Chu & Wang, 2020)",
-            "In contrast to prior work",
-        ],
-    }
-    demos = {}
-    for pid in limit:
-        p = corpus[pid]
-        log = j(runs / f"cases/audit_mixed/{pid}_E.json")
-        cc = (
-            p["cloud"]
-            and p["license"]["url"] == "https://creativecommons.org/licenses/by/4.0/"
-            and p["license"]["exact"]
-        )
-        demo = {
-            "cc": cc,
-            "steps": [],
-            "cost": log["cost"]["total_tokens"],
-            "bibliography": p["refpage"],
-        }
-        assert len(log["steps"]) == len(slices[pid])
-        for i, t in enumerate(log["steps"]):
-            rv = review[pid]["review"]["prefix"][i]
-            assert t["window"] == rv["read"] and t["accepted"] == rv["old"]
-            io0 = t["raw_model_io"][0]
-            q = io0["question"]
-            answer = json.loads(io0["original_answer"])
-            quote = slices[pid][i]
-            assert quote in t["text"], (pid, quote)
-            assert io0["status"] == "ok" and q["read"][-1]["text"] == t["text"]
-            a = {
-                "id": short(t["window"]),
-                "pg": t["page"],
-                "href": link(t["source"]),
-                "excerpt": quote,
-                "menu": q["menu"],
-                "read": [(n["read"], n["page"]) for n in q["read"]],
-                "prev": q.get("previous_labels", []),
-                "remaining": t["remaining"],
-                "answer": answer,
-                "selected": short(t["proposed"]["choice"]),
-                "action": short(t["executed"]),
-                "labels": claims(t["accepted"]),
-                "after": claims(rv["labels"]),
-                "events": t["interventions"],
-                "model": io0["model"],
-                "usage": io0["usage"],
-                "digest": t["proposed"]["keys"][0],
+
+def pack(root):
+    d = root / "02_系统输出与证据"
+    guide = load(root / "03_代码与运行说明/清单.json")["data"]
+    for k, v in guide.items():
+        check(sha((d / k).read_bytes()) == v, "input digest " + k)
+    src = d / "00_本轮实验"
+    main = src / "02_主结果/主调查"
+    diag = src / "03_消融与补查"
+    sel = src / "04_代表作筛选"
+    obs = load(main / "完整轨迹.json")
+    allstats = load(src / "覆盖与结论.json")
+    summary = allstats["run"]
+    people = load(main / "核查与署名.json")
+    ledger = load(d / "01_交大请求/index.json")
+    docs = load(d / "11_混合智能体/inputs/windows.json")["documents"]
+    s4 = load(sel / "S4/selection.json")
+    scope = load(sel / "S4/scope.json")
+    ids = summary["use"] + ["S210406951"]
+    bydoc = {}
+    calls = {}
+    systems = {}
+    blocked = set()
+    for pid, r in people.items():
+        b = r["byline"]
+        q = r["row"]
+        rec = r["source"]
+        doc = docs[pid]
+        allow = doc["license"]["allow_cloud_excerpt"]
+        profiles = [
+            {
+                "person": y["person"],
+                "role": y["role"],
+                "urls": [s["url"] for s in y["sources"]],
             }
-            # Only the pinned CC BY editions expose verbatim model input, with attribution in the UI.
-            assert a["digest"] == io0["receipt"] and (
-                answer["next"] == "STOP" or answer["next"] in a["menu"]
-            )
-            if cc:
-                # These two SHA-256 hashes identify editions verified against CC BY 4.0.
-                allow = {
-                    "M251011919": "6100f504a475b655402db9f3f4368aa0c87caa944f4e43e9ee4a602b4f9a01f4",
-                    "M250304554": "3e8f2815760f1ccbde0c0d0ce1eea371556f76e819d0ded9f2ae9540ac6efd2c",
-                }
-                if allow.get(pid) != p["sha256"]:
-                    raise ValueError("Unapproved source edition")
-                a["raw"] = {
-                    "question": q,
-                    "original_answer": io0["original_answer"],
-                    "system": io0["system"],
-                }
-            demo["steps"].append(a)
-        assert demo["cost"] == sum(z["usage"]["total_tokens"] for z in demo["steps"])
-        demos[pid] = demo
-
-    # Collect every same-window decision in the two displayed arms, including unchanged cases.
-    changes = {}
-    for row in rows(rr / "全部判断变动.csv"):
-        st = row["study"]
-        m = row["mode"]
-        if st not in study or m not in "DE":
-            continue
-        p = next(x for x in papers if x["id"] == row["paper"])
-        path, labels = p["paths"][study.index(st) * 5 + mode.index(m)][:2]
-        assert path == list(map(short, json.loads(row["as_read"]))) and set(labels) == set(
-            json.loads(row["before"])
+            for y in b.get("profiles", [])
+            if y["verified"]
+        ]
+        bydoc[pid] = {
+            "id": pid,
+            "title": q["title"],
+            "target": "maps" if pid.startswith("M") else "survey",
+            "url": q["source"],
+            "ref": rec["ref_page"],
+            "version": rec["version"],
+            "hash": rec["sha256"],
+            "authors": doc["authors"],
+            "license": doc["license"]["url"] if allow else None,
+            "where": doc["license"].get("metadata_url"),
+            "allow": allow,
+            "core": basis(r["review"]["core"]),
+            "more": basis(r["review"]["descriptions"]),
+            "profiles": profiles,
+            "lookup": b.get("trigger_phase") if b["action"] != "SKIP" else None,
+            "when": b.get("step"),
+            "refNum": rec["ref_number"],
+            "windows": {},
+            "modes": {},
+        }
+    for l in rows(sel / "施引队列/windows.csv"):
+        p = bydoc[l["论文"]]
+        txt = l["摘录"]
+        k = mark(l["编号"])
+        if not p["allow"]:
+            blocked.add(txt)
+        p["windows"][k] = dict(
+            page=int(l["正文页"]),
+            kind=l["类型"],
+            sha=l["正文指纹"],
+            **({"text": txt} if p["allow"] else {}),
         )
-        after = claims(json.loads(row["after"]))
-        desc = claims(json.loads(row["descriptions"]))
-        assert all(k in path for l in (after, desc) for ids in l.values() for k in ids)
-        key = st + m
-        assert p["id"] not in changes.setdefault(key, {})
-        changes[key][p["id"]] = [after, desc]
-        if key == "audit_mixedE":
-            assert p["core"] == after and p["extra"] == desc
-    for st in study:
-        for m in "DE":
-            it = changes[st + m]
-            stat = next(
-                x
-                for x in pows["stats"]
-                if x["study"] == st and x["mode"] == m and x["variant"] == "same"
+    for m, group in obs.items():
+        for item in group:
+            pid = item["id"]
+            p = bydoc[pid]
+            steps = []
+            for t in item["trace"]:
+                z = t["proposal"]
+                v = {
+                    "read": mark(t["read"]),
+                    "decision": mark(t["decision"]),
+                    "events": t["events"],
+                    "gate": t["gate"],
+                    "reason": t["reason"],
+                    "change": t["change"],
+                    "claims": basis(t["claims"]),
+                    "options": {k: mark(x) for k, x in t["options"].items()},
+                }
+                if z:
+                    check(z["valid"] and len(z["keys"]) == 1, "primary reply")
+                    key = z["keys"][0]
+                    r = load(d / "01_交大请求/receipts" / (key + ".json"))
+                    check(sha(dumps(r).encode()) == ledger["receipts"][key], "request")
+                    check(
+                        ledger["origin"]
+                        == r["origin"]
+                        == "https://models.sjtu.edu.cn/api/v1",
+                        "origin",
+                    )
+                    check(
+                        r["body"]["model"] == r["response"]["model"] == "deepseek-chat",
+                        "model",
+                    )
+                    body = r["body"]
+                    a = r["response"]
+                    sys, user = [x["content"] for x in body["messages"]]
+                    user = json.loads(user)
+                    check(len(user["read"]) == t["step"], "step")
+                    for j, x in enumerate(user["read"]):
+                        if p["allow"]:
+                            check(
+                                x["text"]
+                                == p["windows"][mark(item["read"][j])]["text"],
+                                "read prefix",
+                            )
+                        else:
+                            check(
+                                set(x) == {"read", "page", "sentences"},
+                                "unapproved text",
+                            )
+                    systems[r["kind"]] = sys
+                    calls[key] = {
+                        "system": r["kind"],
+                        "user": user,
+                        "answer": a["content"],
+                        "usage": a["usage"],
+                        "at": r["started"],
+                        "limit": body["max_tokens"],
+                        "temp": body["temperature"],
+                        "digest": r["response_sha256"],
+                    }
+                    v.update(
+                        key=key,
+                        labels=basis(z["claims"]),
+                        choice=mark(z["choice"] or "STOP"),
+                        why=z["why"],
+                        actual=z["observed_change"],
+                        declared=z["raw"]["change"],
+                        gap=z["gap"],
+                    )
+                steps.append(v)
+            check(
+                [t["decision"] for t in steps]
+                == [x["read"] for x in steps[1:]] + ["STOP"],
+                "execution",
             )
-            assert len(it) == 44 and sum(bool(k) for k, _ in it.values()) == stat["retained"]
-            assert sum("U" in k for k, _ in it.values()) == stat["retained_use"]
-    markers = []
-    for row in rows(rr / "显式引文清单.csv"):
-        if row["scope"] != "主关系":
-            continue
-        markers.append(
-            [
-                row["paper"],
-                int(row["page"]),
-                row["marker"],
-                list(map(short, json.loads(row["effective"]))),
-                "书目后另查"
-                if row["zone"] == "post_entry"
-                else "表格对齐"
-                if json.loads(row["table"])
-                else "行文对齐",
-                *[
-                    row[k] == "True"
-                    for k in ["E_read", "E_original_basis", "E_same_basis", "E_any_basis"]
-                ],
-                int(row["offset"]),
-            ]
+            p["modes"][m] = {
+                "steps": steps,
+                "stop": item["stop"],
+                "engine": item["engine"],
+                "tokens": item["cost"]["total_tokens"],
+                "requests": item["cost"]["sjtu"],
+            }
+    for pid, r in load(diag / "关闭咨询时的规则轨迹.json")["rows"].items():
+        bydoc[pid]["off"] = {
+            "path": list(map(mark, r["read"])),
+            "claims": basis(r["claims"]),
+        }
+    for r in rows(main / "显式引文.csv"):
+        bydoc[r["paper"]].setdefault("marks", []).append(
+            get(r, "page", "offset", "marker", "zone", "id")
         )
-    assert len(markers) == 69 and [sum(r[i] for r in markers) for i in (5, 6, 7, 8)] == [
-        52,
-        5,
-        7,
-        16,
+    check(
+        len(bydoc) == 44 and sum(len(v["windows"]) for v in bydoc.values()) == 136,
+        "cohort",
+    )
+    check(
+        len(calls) == summary["requests"]["sjtu"] == 94
+        and sum(c["usage"]["total_tokens"] for c in calls.values()) == 58606,
+        "volume",
+    )
+    check(
+        sum(len(m["steps"]) for p in bydoc.values() for m in p["modes"].values())
+        == 445,
+        "paths",
+    )
+    choices = []
+    for i in range(1, 5):
+        z = load(sel / f"S{i}/selection.json")["summary"]
+        choices.append(
+            {
+                **get(
+                    z,
+                    "method",
+                    "selected",
+                    "summed_citations",
+                    "titles",
+                    "eligible_pool",
+                ),
+                "calls": z["cost"]["sjtu"],
+                "tokens": z["cost"]["total_tokens"],
+            }
+        )
+    scope_rows = []
+    for l in rows(sel / "施引队列/检索与过滤.csv"):
+        scope_rows.append(
+            {
+                "id": l["编号"],
+                "target": "maps" if l["作品"] == "W4392616472" else "survey",
+                "status": l["状态"],
+                "title": l["题名"],
+                "year": l["年份"],
+                "doi": l["DOI"],
+                "url": (
+                    "https://arxiv.org/pdf/" + l["版本"] if l["版本"] else l["链接"]
+                ),
+            }
+        )
+    check(
+        Counter(i["status"] for i in scope_rows) == Counter(scope["statuses"]),
+        "retrieval",
+    )
+    topics = load(src / "调查输入.json")["input"]["topics"]
+    marks = [
+        get(v, "work", "title", "year", "site", "candidates")
+        for v in scope["publisher_proof"]
     ]
-    opts = []
-    for r in rows(runs / "selection/S4/逐篇筛选.csv"):
-        opts.append(
-            [
-                r["work_id"],
-                r["title"],
-                r["year"],
-                r["identity_status"],
-                json.loads(r["hits"]),
-                r["annual"],
-                r["citations"],
-                r["s2_pool_rank"],
-                r["decision"],
-                r["model_support"],
-            ]
-        )
-    opts.sort(key=lambda z: (int(z[7] or 998), z[8], z[0]))
-    assert len(opts) == 185
-    selections = []
-    for r in rows(runs / "selection/选作对照.csv"):
-        selections.append(
-            [
-                r["策略"],
-                int(r["备选数量"]),
-                json.loads(r["题名"]),
-                json.loads(r["明确覆盖主题"]),
-                int(r["引用合计"]),
-                int(r["独立请求"]),
-                int(r["Token"]),
-            ]
-        )
-    inp = j(rr / "调查输入.json")
-    archive = rr / "混合智能体调研报告.html"
-    source_report = read(archive)
-    snapshot = {k: inp["source"][k] for k in ("utc", "statuses", "candidates", "documents")}
-    snapshot["sha256"] = hashlib.sha256(archive.read_bytes()).hexdigest()
-    snapshot["profile"] = link(inp["scholar"]["homepage"])
-    assert snapshot["statuses"] == {
-        "both": 44,
-        "no_binding": 4,
-        "no_supported_link": 98,
-        "ref_only": 4,
-        "year": 3,
+    trails = s4["trail"]
+    grid = allstats["robust"]
+    tests = allstats["diagnostics"]
+    e = allstats["community"]
+    citations = {
+        v["id"]: get(v, "source", "page", "title")
+        for v in rows(d / "08_新增实证/证据索引.csv")
+        if v["id"] in ("S1", "D1", "D9", "S3", "P1", "L1", "L2", "L3", "L9", "H1", "F1")
     }
-    assert (
-        sum(snapshot["statuses"].values()) == snapshot["candidates"] == 153
-        and snapshot["documents"] == 52
+    withdrawals = [
+        {
+            "name": v["案例"],
+            "evidence": v["撤回编号"],
+            "supported": v["原判断"],
+            "without": v["撤回后"],
+        }
+        for v in rows(d / "09_开源与产业/撤回实验.csv")
+    ]
+    cdir = d / "10_社区与人工核验"
+    community = load(cdir / "社区快照.json")
+    catalog = load(cdir / "社区扩展/cards.json")
+    more = [
+        get(x, "id", "url", "category")
+        for x in catalog["cards"]
+        if x["origin"] == "repository"
+    ]
+    social = rows(cdir / "传播核查.csv")
+    check(
+        len(social) == 4 and len({v["原帖"] for v in social}) == 1, "X receipt mismatch"
     )
-    assert (
-        sum(p["eligible"] for p in papers) == 27
-        and sum("U" in p["core"] and p["eligible"] for p in papers) == 2
+    check(
+        len(withdrawals) == 5
+        and len(more) == 3
+        and community["space"]["state"] == "PAUSED",
+        "Supplement changed",
     )
-    for p in papers:
-        if p["core"]:
-            assert p["id"] in source_report
-    assert inp["budget"] == 3 and inp["observations"] == "audit_mixed"
-    assert len([r for r in opts if r[8] == "selected"]) == 2
-    assert {r[1] for r in opts if r[8] == "selected"} == set(selections[3][2])
-    final = {
-        "papers": papers,
-        "demos": demos,
-        "summary": pows,
-        "branches": study,
-        "markers": markers,
-        "selection": selections,
-        "pool": opts,
-        "changes": changes,
-        "snapshot": snapshot,
+    extlinks = {
+        "space": community["space"]["code"],
+        "asof": community["utc"][:10],
+        "sampleDate": catalog["as_of"],
+        "rows": community["rows"],
+        "original": social[0]["原帖"],
+        "copies": [v["帖子"] for v in social],
+        "more": more,
     }
-    for i, st in enumerate(study):
-        for k, m in enumerate(mode):
-            items = [x["paths"][i * 5 + k] for x in papers]
-            stat = next(
-                x
-                for x in pows["stats"]
-                if x["study"] == st and x["mode"] == m and x["variant"] == "original"
+    eco = {
+        v["证据编号"]: {"url": v["原始链接"], "loc": v["定位"], "action": v["动作"]}
+        for v in rows(d / "09_开源与产业/核查证据.csv")
+    }
+    cards = [
+        {"id": v["仓库"], "url": v["卡片链接"], "result": v["核查结论"]}
+        for v in rows(d / "10_社区与人工核验/数据卡核查.csv")
+    ]
+    book = load(diag / "规则与模型分工.json")
+    payload = {
+        "model": ledger["model"],
+        "cost": ledger["totals"],
+        "scheduled": len(load(src / "01_完整轨迹/progress.json")),
+        "entry": ids,
+        "bydoc": bydoc,
+        "calls": calls,
+        "systems": systems,
+        "summary": summary,
+        "scope": scope_rows,
+        "roles": book,
+        "topics": topics,
+        "works": trails,
+        "selected": marks,
+        "choices": choices,
+        "coverage": grid["four"],
+        "ranks": [m["works"] for m in s4["detail"]["trials"]],
+        "selectionCalls": s4["summary"]["cost"],
+        "pair": s4["detail"]["pair_order"][0],
+        "schema": tests["schema"],
+        "span": tests["raw_span"],
+        "short": tests["raw_free"],
+        "cues": tests["cues_span"],
+        "method": load(d / "08_新增实证/scicite/metrics.json"),
+        "extra": eco,
+        "tests": citations,
+        "cards": cards,
+        "catalog": e["extension"],
+        "steps": e["community"]["steps"],
+        "extlinks": extlinks,
+        "withdrawals": withdrawals,
+        "chain": allstats["selection_plus_E"],
+        "stats": [
+            get(t, "study", "mode", "papers", "windows", "calls", "tokens", "use")
+            for t in rows(diag / "策略与协议.csv")
+            if t["study"]
+            in (
+                "raw_budget1",
+                "raw_budget2",
+                "raw_indexed",
+                "raw_budget5",
+                "cues_audit",
+                "raw_audit",
             )
-            assert [
-                sum(len(o[0]) for o in items),
-                sum(bool(o[1]) for o in items),
-                sum(o[2] for o in items),
-                sum(o[3] for o in items),
-            ] == [stat[g] for g in ["read", "retained", "requests", "tokens"]]
-    v = "window.ScholarEvidence = " + js(final) + ";\n"
-    assert not re.search(
-        r"(?i)\b(?:sk-|github_pat_|gh[pousr]_|AKIA)[a-z\d_-]{14}|access[_-]?token|api[_-]?key|[A-Z]:[/\\]+Users|wxid_|52[0-9]{10}\b|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}",
-        v,
+        ],
+        "snapshot": scope["utc"][:10],
+    }
+    text = dumps(payload)
+    check(not any(x in text for x in blocked if len(x) > 24), "restricted window")
+    check(
+        ledger["model"] == "deepseek-chat" and ledger["totals"]["sjtu"] == 737,
+        "unexpected model or ledger",
     )
-
-    return v.encode("utf8")
-
-
-def main():
-    parser = argparse.ArgumentParser(
-        description="Verify the website data against the experiment archive."
+    check(
+        not re.search(
+            r"(?i)localhost|[a-zA-Z0-9_.-]+@[\w.-]+\.[a-z]{2,}|sk-[a-z0-9_-]{16,}|52\d{10}|\.env\b|github_pat_|authorization:|[a-z]:[\\/]{1,2}Users",
+            text,
+        ),
+        "not for public release",
     )
-    parser.add_argument("root", type=Path, help="Trusted code archive directory")
-    parser.add_argument(
-        "--output", type=Path, help="Write a new file instead of checking lab/evidence.js"
-    )
-    args = parser.parse_args()
-    result = build(args.root.resolve())
-    if args.output:
-        with args.output.open("xb") as target:
-            target.write(result)
-    elif result != Path(__file__).with_name("evidence.js").read_bytes():
-        raise SystemExit("Mismatch between experiment archive and website")
-    print("Verified 185 candidates, 44 papers, 440 paths, 69 markers and 11 replay steps.")
-    print("SHA256", hashlib.sha256(result).hexdigest())
+    return (
+        "window.ScholarEvidence="
+        + text.replace("<", "\\u003c")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+        + ";\n"
+    ).encode()
 
 
 if __name__ == "__main__":
-    main()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("root", type=Path)
+    p.add_argument("--output", type=Path)
+    a = p.parse_args()
+    b = pack(a.root)
+    if a.output:
+        with a.output.open("xb") as f:
+            f.write(b)
+    else:
+        check(
+            Path(__file__).with_name("evidence.js").read_bytes() == b,
+            "website no longer matches the supplied experiment",
+        )
+    print(
+        "Verified 44 papers, 445 observations, 94 different reading requests.",
+        len(b),
+        sha(b),
+    )
